@@ -744,7 +744,7 @@
     <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 lg:ml-64 p-4 lg:p-6 overflow-x-hidden">
+    <main class="flex-1 lg:ml-64 p-4 lg:p-6">
 
       <!-- Breadcrumb -->
       <nav class="mb-6 text-m text-gray-600 animate-slideInLeft flex flex-wrap items-center gap-2 overflow-hidden">
@@ -763,7 +763,7 @@ Watershed-Based Image Segmentation</a>
       </nav>
 
       <!-- TITLE CARD -->
-      <div class="vl-card mb-4 overflow-hidden animate-fadeInUp rounded-lg">
+      <div       class="vl-card mb-4 overflow-hidden animate-fadeInUp rounded-lg theory-audio-sticky">
         <div class="px-4 py-3 tts-box" style="background: linear-gradient(120deg, #021a2c, #064073, #0b60a8);">
           <h1 class="text-lg md:text-xl font-bold text-white text-center leading-snug">
             Watershed-Based Image Segmentation
@@ -774,6 +774,7 @@ Watershed-Based Image Segmentation</a>
               class="speech-controls flex items-center gap-2"
               data-speech-ignore
               aria-label="Text to Speech controls"
+              data-audio-key="e7.para.intro"
             >
               <!-- Previous sentence -->
               <button
@@ -807,13 +808,25 @@ Watershed-Based Image Segmentation</a>
               >
                 ›
               </button>
+              <label class="speech-speed-control">
+                Speed
+                <input type="range" data-speech-speed min="0.5" max="2" step="0.1" value="1" aria-label="Playback speed">
+                <span data-speech-speed-value>1x</span>
+              </label>
+              <span class="speech-status" data-speech-status aria-live="polite"></span>
                         <style>
-            /* Listen-to-theory controls; speech behaviour lives in theory_speech.js. */
             .tts-box {
               display: flex;
               justify-content: space-between;
               align-items: center;
             }
+
+            .theory-audio-sticky {
+              position: sticky;
+              top: 70px;
+              z-index: 30;
+            }
+
             .speech-controls {
               display: flex;
               flex-wrap: wrap;
@@ -846,13 +859,33 @@ Watershed-Based Image Segmentation</a>
               outline-offset: 2px;
             }
 
+            .speech-control-button:disabled {
+              cursor: not-allowed;
+              opacity: 0.55;
+            }
+
             .speech-control-button[hidden] {
               display: none;
             }
 
             .speech-status {
-              color: #1e3a5f;
-              font-size: 0.95rem;
+              max-width: 14rem;
+              color: #fff;
+              font-size: 0.8rem;
+            }
+
+            .speech-speed-control {
+              display: inline-flex;
+              align-items: center;
+              gap: 0.35rem;
+              color: #fff;
+              font-size: 0.8rem;
+            }
+
+            .speech-speed-control input {
+              width: 5rem;
+              max-width: 9rem;
+              accent-color: #93c5fd;
             }
 
             .speech-sentence-part {
@@ -865,6 +898,39 @@ Watershed-Based Image Segmentation</a>
               background: rgba(147, 197, 253, 0.55);
               border-radius: 0.3rem;
               box-shadow: 0 0 0 0.18rem rgba(147, 197, 253, 0.24);
+            }
+
+            .speech-highlight-active {
+              background: rgba(147, 197, 253, 0.55);
+              border-radius: 0.3rem;
+              box-shadow: 0 0 0 0.18rem rgba(147, 197, 253, 0.24);
+            }
+
+            h2.speech-highlight-active,
+            h3.speech-highlight-active,
+            h4.speech-highlight-active {
+              width: fit-content;
+              max-width: 100%;
+            }
+
+            center.speech-highlight-active {
+              display: table;
+              width: fit-content;
+              max-width: 100%;
+              margin-inline: auto;
+            }
+
+            @media (max-width: 760px) {
+              .tts-box {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.75rem;
+              }
+
+              .speech-controls {
+                justify-content: center;
+                width: 100%;
+              }
             }
           </style>
             </div>
@@ -973,7 +1039,7 @@ html,
 body{
     width:100%;
     max-width:100%;
-    overflow-x:hidden;
+    overflow-x:clip;
 }
 
 *{
@@ -982,7 +1048,7 @@ body{
 }
 
 main{
-    overflow-x:hidden;
+    overflow-x:clip;
 }
 .theory-section p,
 .theory-section li{
@@ -1096,7 +1162,7 @@ main{
 
 <div data-theory-content class="content">
 
-<h2>Introduction</h2>
+<h2 data-audio-section="e7.para.intro">Introduction</h2>
 
 <p>
 Segmentation subdivides an image into its constituent regions or objects until the objects of interest in an application have been isolated.
@@ -1121,7 +1187,7 @@ The algorithm can pick up the gray level from surrounding pixels.
 
 
 
-<h2>Watershed Image Segmentation</h2>
+<h2 data-audio-section="e7.para.watershed">Watershed Image Segmentation</h2>
 
 <p>
 Watershed image segmentation is a powerful technique used in image processing to partition an image into distinct regions based on the landscape analogy of a watershed.
@@ -1149,7 +1215,7 @@ Below we will see an example on how to use the Distance Transform along with wat
 Consider the coins image below; the coins are touching each other. Even after thresholding, they remain connected.
 </p>
 
-<h3>Applying the Watershed Algorithm</h3>
+<h3 data-audio-section="e7.para.apply">Applying the Watershed Algorithm</h3>
 
 <p>Once markers are assigned:</p>
 
@@ -1390,7 +1456,7 @@ The final output clearly segments individual objects, even when they are touchin
   <script src="./user_input_modal.js"></script>
   <script src="./progress_tracker.js"></script>
   <script src="./progress_report_embed.js"></script>
-  <script src="./textTospeech.js"></script>
+  <script src="./textToSpeech.js"></script>
 <script>
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
@@ -1421,4 +1487,3 @@ The final output clearly segments individual objects, even when they are touchin
   </script>
 </body>
 </html>
-

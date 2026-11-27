@@ -1,0 +1,48 @@
+{
+  "_timingNote": "ESTIMATES: Aim and Theory offsets use word-count proportions across each WAV duration. Verify and replace with listened timings.",
+  "e7.para.aim": [
+    { "start": 0, "end": 10.43 }
+  ],
+  "e7.para.procedure": [
+    { "start": 0, "end": 1 },
+    { "start": 2, "end": 5 },
+    { "start": 5, "end": 7 },
+    { "start": 7, "end": 9 },
+    { "start": 9, "end": 13 }
+  ],
+  "e7.para.intro": [
+    { "start": 0, "end": 16.84 },
+    { "start": 16.84, "end": 29.67 },
+    { "start": 29.67, "end": 42.5 },
+    { "start": 42.5, "end": 50.52 },
+    { "start": 50.52, "end": 61.75 },
+    { "start": 61.75, "end": 70.57 },
+    { "start": 70.57, "end": 71.37 },
+    { "start": 71.37, "end": 78.58 }
+  ],
+  "e7.para.watershed": [
+    { "start": 0, "end": 8.08 },
+    { "start": 8.08, "end": 14.29 },
+    { "start": 14.29, "end": 20.82 },
+    { "start": 20.82, "end": 24.86 },
+    { "start": 24.86, "end": 29.21 },
+    { "start": 29.21, "end": 30.14 },
+    { "start": 30.14, "end": 33.56 },
+    { "start": 33.56, "end": 36.98 },
+    { "start": 36.98, "end": 44.75 },
+    { "start": 44.75, "end": 50.65 },
+    { "start": 50.65, "end": 57.18 },
+    { "start": 57.18, "end": 60.6 },
+    { "start": 60.6, "end": 62.46 }
+  ],
+  "e7.para.apply": [
+    { "start": 0, "end": 3.81 },
+    { "start": 3.81, "end": 16.18 },
+    { "start": 16.18, "end": 22.84 },
+    { "start": 22.84, "end": 35.21 },
+    { "start": 35.21, "end": 44.73 },
+    { "start": 44.73, "end": 58.05 },
+    { "start": 58.05, "end": 59 },
+    { "start": 59, "end": 71.37 }
+  ]
+}
