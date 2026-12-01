@@ -1179,7 +1179,7 @@ main{
 
 <div data-theory-content class="content">
 
-<h2>Introduction to Image Segmentation</h2>
+<h2 data-audio-section="e7.para.intro">Introduction to Image Segmentation</h2>
 
 <p>Image segmentation is a fundamental process in digital image processing, with applications in various fields. By dividing digital images into distinct regions or objects based on their characteristics, such as color, intensity, or texture, image segmentation allows for more efficient object recognition, accurate image analysis, and improved computer vision algorithms.</p>
 
@@ -1188,7 +1188,7 @@ main{
     <figcaption class="mobile-caption">Figure 1: Segmented Image (a) Original Image (b) Segmented Image.</figcaption>
 </figure>
 
-<h2>Watershed Image Segmentation</h2>
+<h2 data-audio-section="e7.para.watershed">Watershed Image Segmentation</h2>
 
 <p>Watershed image segmentation is a powerful technique used in image processing to partition an image into distinct regions based on the landscape analogy of a watershed. The watershed algorithm treats an image as a topographic surface where light pixels represent peaks and dark pixels represent valleys. By simulating a flooding process, the image is divided into regions based on the catchment basins formed by the water flow. It is widely used for separating overlapping objects and detecting boundaries in images.</p>
 
@@ -1202,7 +1202,7 @@ main{
 
 <p>The watershed line is the boundary between adjacent basins, and these lines are used to define the segmented regions.</p>
 
-<h3>Illustration of Watersheds Algorithms: Topographic Analogy</h3>
+<h3 data-audio-section="e7.para.illustration">Illustration of Watersheds Algorithms: Topographic Analogy</h3>
 
 <p>Step (1) shows a gray-level image and step (2) is the topographic view where the intensity values are related analogously to the height of the mountains. Steps (3) to (7) show the flood phases in which the water, seen in light gray, starts by covering the area corresponding to the dark background of step (2) and continues to flood until larger lakes are made in the hydrographic basins. This process continues until it reaches the highest value of image intensity. The final result is shown in step (8), where lines of 1 pixel thickness are superimposed on the original image.</p>
 
@@ -1218,7 +1218,7 @@ main{
     </figure>
 
 
-<h2>Oversegmentation and the Need for Markers</h2>
+<h2 data-audio-section="e7.para.oversegmentation">Oversegmentation and the Need for Markers</h2>
 
 <p>Direct application of the watershed segmentation algorithm in the form discussed in the previous section generally leads to over-segmentation, caused by noise and other local irregularities of the gradient. As Figure 4 illustrates, over-segmentation can be serious enough to render the result of the algorithm virtually useless. In this case, this means a large number of segmented regions. A practical solution to this problem is to limit the number of allowable regions by incorporating a preprocessing stage designed to bring additional knowledge into the segmentation procedure.</p>
 
@@ -1234,13 +1234,13 @@ main{
     <figcaption class="mobile-caption">Figure.5: (a) Image showing internal markers (light gray regions) and external markers (watershed lines). (b) Result of segmentation. Note the improvement over Figure 4(b).</figcaption>
 </figure>
 
-<h2>Marker-Based Watershed Segmentation Algorithm</h2>
+<h2 data-audio-section="e7.para.markerbased">Marker-Based Watershed Segmentation Algorithm</h2>
 
 <p>Marker-based watershed segmentation is an improved approach to conventional watershed segmentation in which predefined foreground and background markers are used to guide the segmentation process. Instead of allowing flooding from all regional minima, the algorithm uses selected markers to control the formation of catchment basins and reduce over-segmentation.</p>
 
 <p>The algorithm generally consists of the following steps:</p>
 <div style="margin-left: 2%;" >
-<h3 >Step 1: Read the Image and Convert it to Grayscale</h3>
+<h3 data-audio-section="e7.para.markerbased.step1">Step 1: Read the Image and Convert it to Grayscale</h3>
 
 <p>If the input is a color (RGB/RGBA) image, it is first converted to grayscale. This reduces the data to a single intensity channel, simplifying thresholding and distance calculations</p>
 
@@ -1255,7 +1255,7 @@ main{
     </figure>
 </div>
 
-<h3>Step 2: Thresholding (Otsu&rsquo;s Method)</h3>
+<h3 data-audio-section="e7.para.markerbased.step2">Step 2: Thresholding (Otsu&rsquo;s Method)</h3>
 
 <p>A crucial step in image segmentation is thresholding, which changes a grayscale image into a binary image. The image is then thresholded to separate foreground objects from background. Otsu’s automatic thresholding method is commonly used here.</p>
 
@@ -1264,7 +1264,7 @@ main{
     <figcaption class="mobile-caption">Figure 6(c): Thresholded image</figcaption>
 </figure>
 
-<h3>Step 3: Morphological Opening (Noise Removal)</h3>
+<h3 data-audio-section="e7.para.markerbased.step3">Step 3: Morphological Opening (Noise Removal)</h3>
 
 <p>Small noise is removed using morphological opening (erosion followed by dilation). Opening shrinks bright foreground regions by one pass of erosion (removing boundary pixels), then dilates to restore the main shapes. This has the effect of eliminating tiny white blobs (salt noise) that are smaller than the structuring element, while preserving the overall shape of larger objects.</p>
 
@@ -1273,21 +1273,21 @@ main{
     <figcaption class="mobile-caption">Figure 6(d): Noise removed image.</figcaption>
 </figure>
 
-<h3>Step 4: Distance Transform (Euclidean)</h3>
+<h3 data-audio-section="e7.para.markerbased.step4">Step 4: Distance Transform (Euclidean)</h3>
 
 <p>To identify the interior of each object region, a distance transform is applied to the cleaned binary image. It calculates the distance of each foreground pixel from the nearest background pixel. The resulting distance map highlights the interior regions of objects, with larger values generally occurring near their centers.</p>
 
 <p>Figure 6(f) conceptually shows a distance-transformed coin image: each coin&rsquo;s center is a bright peak (larger value). Because distance transform highlights object middles, we will use it to extract sure-foreground markers.</p>
 
-<h3>Step 5: Extraction of Sure Foreground</h3>
+<h3 data-audio-section="e7.para.markerbased.step5">Step 5: Extraction of Sure Foreground</h3>
 
 <p>internal markers identify the regions that certainly belong to the objects of interest. These markers are obtained by applying suitable segmentation and morphological operations to distinguish the interior portions of objects from uncertain boundary regions.</p>
 
-<h3>Step 6 : Extraction of Sure Background</h3>
+<h3 data-audio-section="e7.para.markerbased.step6">Step 6 : Extraction of Sure Background</h3>
 
 <p>External markers identify regions that certainly belong to the background. They are generally obtained by applying morphological operations, such as dilation, to the foreground regions. This provides a reliable estimate of the background surrounding the objects.</p>
 
-<h3>Step 7: Identifying the Unknown Region</h3>
+<h3 data-audio-section="e7.para.markerbased.step7">Step 7: Identifying the Unknown Region</h3>
 
 <p>The unknown region is the set of pixels that we could not confidently assign to the foreground or background. Practically, we compute it by subtracting the sure-foreground mask from the sure-background mask.</p>
 
@@ -1296,7 +1296,7 @@ main{
     <figcaption class="mobile-caption">Figure 6(e): Sure Background image. 6(f):Distance Transform image. 6(g): Sure Foreground image. 6(h): Unknown Region image.</figcaption>
 </figure>
 
-<h3>Step 8: Connected-Component Labeling for Marker Creation</h3>
+<h3 data-audio-section="e7.para.markerbased.step8">Step 8: Connected-Component Labeling for Marker Creation</h3>
 
 <p>With sure-foreground pixels identified, we label each connected component (each object core) with a unique integer. Connected-component analysis scans the sure-foreground binary image and assigns each connected region its own label (1, 2, 3, …). Conventionally, the background is labeled 0 by this function, and objects are labeled starting from 1. In marker-based watersheds, however, we often &ldquo;reserve&rdquo; label 1 for background: we increment all labels by 1 so that 0 can denote the unknown region. The resulting marker image is an integer map where each object core has a distinct positive label, the (dilated) background has label 1, and unknown pixels have label 0. This marker map will guide the watershed flooding.</p>
 
@@ -1305,7 +1305,7 @@ main{
     <figcaption class="mobile-caption">Figure 6(i): Marker image.</figcaption>
 </figure>
 
-<h3>Step 9: Final watershed segmentation</h3>
+<h3 data-audio-section="e7.para.markerbased.step9">Step 9: Final watershed segmentation</h3>
 
 <p>The watershed algorithm uses the generated markers as initial seeds and simulates the flooding process. Each marked region expands into its neighbouring pixels as the flooding level rises. When two growing regions meet, a watershed boundary is formed between them, preventing the regions from merging. These boundaries separate adjacent or touching objects into distinct segments. The final result is a labelled image in which each region is identified by its corresponding marker label, while the watershed boundaries are highlighted in red on the original image for visual interpretation.</p>
 
@@ -1314,7 +1314,7 @@ main{
     <figcaption class="mobile-caption">Figure 6(e): final Output Image.</figcaption>
 </figure>
 </div>
-<h2>Parameters Affecting Watershed Segmentation</h2>
+<h2 data-audio-section="e7.para.parameter">Parameters Affecting Watershed Segmentation</h2>
 
 <p  style="margin-bottom: 2%;"><strong>Two key parameters influence the result:</strong></p>
 
@@ -1322,7 +1322,7 @@ main{
 
 <p  style="margin-left: 2%;"><strong>Morphological Kernel Size: </strong>This determines the structuring element for opening (and dilation). A small kernel (e.g. 3×3) preserves fine details but may leave noise. A larger kernel more aggressively removes small components (both noise and thin object parts).</p>
 
-<h2>Conclusion</h2>
+<h2 data-audio-section="e7.para.conclusion">Conclusion</h2>
 <p>In conclusion, the watershed algorithm is a powerful image segmentation technique that uses topographic information to divide an image into multiple segments or regions. The watershed algorithm is more thoughtful than other segmentation methods, and it is more in line with the impression of the human eye on the image. It is widely used in medical imaging and computer vision applications and is a crucial step in many image processing pipelines. Despite its limitations, the watershed algorithm remains a popular choice for image segmentation tasks due to its ability to handle images with significant amounts of noise and irregular shapes.</p>
 
 </div>

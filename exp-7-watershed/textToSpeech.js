@@ -7,6 +7,20 @@
     "e7.para.intro": "./audio/theoryAudio/e7.para.intro.wav",
     "e7.para.watershed": "./audio/theoryAudio/e7.para.watershed.wav",
     "e7.para.apply": "./audio/theoryAudio/e7.para.apply.wav",
+    "e7.para.illustration": "./audio/theoryAudio/e7.para.illustration.wav",
+    "e7.para.oversegmentation": "./audio/theoryAudio/e7.para.oversegmentation.wav",
+    "e7.para.markerbased": "./audio/theoryAudio/e7.para.markerbased.wav",
+    "e7.para.markerbased.step1": "./audio/theoryAudio/e7.para.markerbased.step1.wav",
+    "e7.para.markerbased.step2": "./audio/theoryAudio/e7.para.markerbased.step2.wav",
+    "e7.para.markerbased.step3": "./audio/theoryAudio/e7.para.markerbased.step3.wav",
+    "e7.para.markerbased.step4": "./audio/theoryAudio/e7.para.markerbased.step4.wav",
+    "e7.para.markerbased.step5": "./audio/theoryAudio/e7.para.markerbased.step5.wav",
+    "e7.para.markerbased.step6": "./audio/theoryAudio/e7.para.markerbased.step6.wav",
+    "e7.para.markerbased.step7": "./audio/theoryAudio/e7.para.markerbased.step7.wav",
+    "e7.para.markerbased.step8": "./audio/theoryAudio/e7.para.markerbased.step8.wav",
+    "e7.para.markerbased.step9": "./audio/theoryAudio/e7.para.markerbased.step9.wav",
+    "e7.para.parameter": "./audio/theoryAudio/e7.para.parameter.wav",
+    "e7.para.conclusion": "./audio/theoryAudio/e7.para.conclusion.wav",
   };
   const JSON_URL = "./textToSpeech.json";
   const TEXT = "[data-recorded-audio-text]";

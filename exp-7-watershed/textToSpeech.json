@@ -1,49 +1,135 @@
 {
-  "_timingNote": "ESTIMATES: Aim and Theory offsets use word-count proportions across each WAV duration. Verify and replace with listened timings.",
+  "_timingNote": "Existing Aim and legacy Apply offsets are retained. Updated Procedure and Theory sentence timings are null placeholders; after recording each WAV, replace every null start/end with the measured sentence offsets in seconds.",
   "e7.para.aim": [
     { "start": 0, "end": 10.43 }
   ],
   "e7.para.procedure": [
-    { "start": 0, "end":7.5 },
-    { "start": 7.5, "end": 10.3 },
-    { "start": 10.3, "end": 13.1 },
-    { "start": 13.1, "end": 16.5 },
-    { "start":16.5, "end": 19.6 }
+    { "start": 0, "end": 11.2 },
+    { "start": 11.2, "end": 13.5 },
+    { "start": 13.5, "end": 17.2 },
+    { "start": 17.2, "end": 22.2 },
+    { "start": 22.2, "end": 37.5 },
+    { "start": 37.5, "end": 41.9 },
+    { "start": 41.9, "end": 46 }
     
   ],
   "e7.para.intro": [
-    { "start": 0, "end": 16.84 },
-    { "start": 16.84, "end": 29.67 },
-    { "start": 29.67, "end": 42.5 },
-    { "start": 42.5, "end": 50.52 },
-    { "start": 50.52, "end": 61.75 },
-    { "start": 61.75, "end": 70.57 },
-    { "start": 70.57, "end": 71.37 },
-    { "start": 71.37, "end": 78.58 }
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
   ],
   "e7.para.watershed": [
-    { "start": 0, "end": 8.08 },
-    { "start": 8.08, "end": 14.29 },
-    { "start": 14.29, "end": 20.82 },
-    { "start": 20.82, "end": 24.86 },
-    { "start": 24.86, "end": 29.21 },
-    { "start": 29.21, "end": 30.14 },
-    { "start": 30.14, "end": 33.56 },
-    { "start": 33.56, "end": 36.98 },
-    { "start": 36.98, "end": 44.75 },
-    { "start": 44.75, "end": 50.65 },
-    { "start": 50.65, "end": 57.18 },
-    { "start": 57.18, "end": 60.6 },
-    { "start": 60.6, "end": 62.46 }
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
   ],
-  "e7.para.apply": [
-    { "start": 0, "end": 3.81 },
-    { "start": 3.81, "end": 16.18 },
-    { "start": 16.18, "end": 22.84 },
-    { "start": 22.84, "end": 35.21 },
-    { "start": 35.21, "end": 44.73 },
-    { "start": 44.73, "end": 58.05 },
-    { "start": 58.05, "end": 59 },
-    { "start": 59, "end": 71.37 }
+  "e7.para.illustration": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.oversegmentation": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step1": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step2": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step3": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step4": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step5": [
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step6": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step7": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step8": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.markerbased.step9": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.parameter": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e7.para.conclusion": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
   ]
+
 }
