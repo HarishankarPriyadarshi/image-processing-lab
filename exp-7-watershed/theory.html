@@ -1276,6 +1276,12 @@ main{
 <h3 data-audio-section="e7.para.markerbased.step4">Step 4: Distance Transform (Euclidean)</h3>
 
 <p>To identify the interior of each object region, a distance transform is applied to the cleaned binary image. It calculates the distance of each foreground pixel from the nearest background pixel. The resulting distance map highlights the interior regions of objects, with larger values generally occurring near their centers.</p>
+  <div style="text-align: center; padding-bottom: 2%;padding-top: 2%;">
+    D(p) = min<sub>q ∈ Background</sub>
+    √[(x<sub>p</sub> − x<sub>q</sub>)² +
+    (y<sub>p</sub> − y<sub>q</sub>)²]
+  </div>
+
 
 <p>Figure 6(f) conceptually shows a distance-transformed coin image: each coin&rsquo;s center is a bright peak (larger value). Because distance transform highlights object middles, we will use it to extract sure-foreground markers.</p>
 
