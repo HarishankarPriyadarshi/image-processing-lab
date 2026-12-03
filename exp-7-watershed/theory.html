@@ -1306,19 +1306,20 @@ main{
 
 <p>With sure-foreground pixels identified, we label each connected component (each object core) with a unique integer. Connected-component analysis scans the sure-foreground binary image and assigns each connected region its own label (1, 2, 3, …). Conventionally, the background is labeled 0 by this function, and objects are labeled starting from 1. In marker-based watersheds, however, we often &ldquo;reserve&rdquo; label 1 for background: we increment all labels by 1 so that 0 can denote the unknown region. The resulting marker image is an integer map where each object core has a distinct positive label, the (dilated) background has label 1, and unknown pixels have label 0. This marker map will guide the watershed flooding.</p>
 
-<figure>
-    <img src="images/figure6(i).markerImage.png" alt="Marker image">
-    <figcaption class="mobile-caption">Figure 6(i): Marker image.</figcaption>
-</figure>
 
 <h3 data-audio-section="e7.para.markerbased.step9">Step 9: Final watershed segmentation</h3>
 
 <p>The watershed algorithm uses the generated markers as initial seeds and simulates the flooding process. Each marked region expands into its neighbouring pixels as the flooding level rises. When two growing regions meet, a watershed boundary is formed between them, preventing the regions from merging. These boundaries separate adjacent or touching objects into distinct segments. The final result is a labelled image in which each region is identified by its corresponding marker label, while the watershed boundaries are highlighted in red on the original image for visual interpretation.</p>
-
+<div class="figure-row">
+<figure>
+    <img src="images/figure6(i).markerImage.png" alt="Marker image">
+    <figcaption class="mobile-caption">Figure 6(i): Marker image.</figcaption>
+</figure>
 <figure>
     <img src="images/figure6(j).finalImage.png" alt="Final Output Image">
     <figcaption class="mobile-caption">Figure 6(e): final Output Image.</figcaption>
 </figure>
+</div>
 </div>
 <h2 data-audio-section="e7.para.parameter">Parameters Affecting Watershed Segmentation</h2>
 
