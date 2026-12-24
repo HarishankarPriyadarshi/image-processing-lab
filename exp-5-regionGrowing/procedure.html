@@ -853,6 +853,13 @@
             padding:0 !important;
             text-align:left;
         }
+                    .content h3{
+              font-size:clamp(1.15rem,3vw,1.4rem);
+              font-weight:700;
+              color:#222;
+              margin-top:20px;
+              margin-bottom:12px;
+            }
 
         .content p{
             font-size:1.1rem;
@@ -865,16 +872,21 @@
 <div class="content">
 
     <h2>Procedure</h2>
+    <h3>For Region Growing Segmentation</h3>
 
     <p><b>Step 1:</b> Select an image from the available options or upload one using the <b>Upload File</b> button.</p>
 
-    <p><b>Step 2:</b> Enter the values for the <b>Lower Difference</b>.</p>
+    <p><b>Step 2:</b> Select a <b>seed pixel</b> in the input image.</p>
 
-    <p><b>Step 3:</b> Enter the values for the <b>Upper Difference</b>.</p>
+    <p><b>Step 3:</b> Select a <b>homogeneity criterion</b> (Absolute intensity difference, Region Mean, or Std Deviation).</p>
+    <p><b>Step 4:</b> Set the <b>threshold</b> value using the slider.</p>
+    <p><b>Step 5:</b>Set the pixel <b>connectivity</b> (4-Connectivity or 8-Connectivity).</p>
 
-    <p><b>Step 4:</b> Click the <b>Process</b> button to continue.</p>
 
-    <p><b>Step 5:</b> Click the <b>Print</b> button to print the result.</p>
+    <p><b>Step 6:</b> Click the <b>Process</b> button to continue.</p>
+
+    <p><b>Step 7:</b> Click the <b>Print</b> button to print the result.</p>
+      <p><b>Note:</b> Click the <b>Concept</b>  button to get a detailed explanation.</p>
 
 </div>
 

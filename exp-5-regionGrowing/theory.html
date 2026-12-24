@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Virtual Labs | Electrical Machines Lab - Theory</title>
+  <title>Virtual Labs | Image Processing Lab - Theory</title>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./alert-theme.css">
@@ -813,6 +813,46 @@ Region Growing Segmentation</a>
     font-weight:700;
 }
 
+.content h4{
+    font-size:1.2rem;
+    margin-top:20px;
+    margin-bottom:10px;
+    color:#222;
+    font-weight:700;
+}
+
+.content .predicate-formula{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin:12px auto;
+    font-family:'Times New Roman', serif;
+    font-size:1.55rem;
+    line-height:1.35;
+    text-align:left;
+}
+
+.content .predicate-formula .predicate-function{
+    white-space:nowrap;
+}
+
+.content .predicate-formula .piecewise-bracket{
+    font-size:3.1rem;
+    font-weight:400;
+    line-height:1;
+}
+
+.content .predicate-formula .piecewise-values{
+    display:grid;
+    grid-template-columns:auto auto;
+    column-gap:18px;
+}
+
+.content .predicate-formula .piecewise-values span{
+    white-space:nowrap;
+}
+
 .content p,
 .content li{
     font-size:1.1rem;
@@ -836,7 +876,7 @@ Region Growing Segmentation</a>
 }
 
 .content img{
-    max-width:100%;
+    
     height:auto;
     display:block;
     margin:20px auto;
@@ -899,7 +939,7 @@ main{
 }
 
 .content img{
-    max-width:100% !important;
+    
     height:auto !important;
 }
 
@@ -962,6 +1002,19 @@ main{
         margin:18px 0 !important;
     }
 
+    .content .predicate-formula{
+        gap:6px;
+        font-size:1.05rem;
+    }
+
+    .content .predicate-formula .piecewise-bracket{
+        font-size:2.35rem;
+    }
+
+    .content .predicate-formula .piecewise-values{
+        column-gap:8px;
+    }
+
     .content p,
     .content li{
         font-size:1rem;
@@ -991,114 +1044,321 @@ main{
 
 <div class="content">
 
-<h2>Introduction</h2>
+<h3>Introduction to Image Segmentation</h3>
 
 <p>
-Segmentation subdivides an image into its constituent regions or objects until the objects of interest in an application have been isolated.
-This process involves dividing the image into smaller segments that follow a certain set of rules.
-This technique employs an algorithm that divides the image into several components with common pixel characteristics.
-The process looks for chunks of segments within the image.
-Small segments can include similar pixels from neighbouring pixels and subsequently grow in size.
-The algorithm can pick up the gray level from surrounding pixels.
+Image segmentation is a fundamental process in digital image processing, with applications in various fields. By dividing digital images into distinct regions or objects based on their characteristics, such as color, intensity, or texture, image segmentation allows for more efficient object recognition, accurate image analysis, and improved computer vision algorithms.
 </p>
 
 <figure>
-    <img src="images/img1.png" alt="Segmented Image">
-<figcaption>
-
-<span class="desktop-only">
-<b>Fig. 1 (a) Original Image (b) Segmented Image</b>
-</span>
-
-<span class="mobile-only">
-<b>Fig. 1</b>
-(a) Original Image<br>
-(b) Segmented Image
-</span>
-
-</figcaption>
+  <img src="images/figure1segmentedImage.png" alt="Segmented Image">
+  <figcaption>
+    <span class="desktop-only"><b>Figure 1: Segmented Image (a) Original Image (b) Segmented Image</b></span>
+    <span class="mobile-only"><b>Figure 1:</b> Segmented Image (a) Original Image (b) Segmented Image</span>
+  </figcaption>
 </figure>
 
-<h2>1. Region Growing Segmentation</h2>
+<h3>Classification of Image Segmentation</h3>
 
 <p>
-Region-growing methods rely mainly on the assumption that neighbouring pixels within one region have similar values.
-The common procedure is to compare one pixel with its neighbours.
-If a similarity criterion is satisfied, the pixel can be set to belong to the cluster as one or more of its neighbours.
-The selection of the similarity criterion is significant, and the results are influenced by noise in all instances.
+Image segmentation can be broadly classified into two types based on spatial extent :
 </p>
 
-<p>
-This method takes a set of seeds as input along with the image.
-The seeds mark each of the objects to be segmented.
-The regions are iteratively grown by comparison of all unallocated neighbouring pixels to the regions.
-The difference between a pixel’s intensity value and the region’s mean is used as a measure of similarity.
-The pixel with the smallest difference measured in this way is assigned to the respective region.
-This process continues until all pixels are assigned to a region.
-Because seeded region growing requires seeds as additional input, the segmentation results are dependent on the choice of seeds, and noise in the image can cause the seeds to be poorly placed.
+<p  style="margin-left: 2%;"><b>(A) local segmentation :</b> Local segmentation deals with segmenting sub-images which are small windows on a whole image. The number of pixels available to local segmentation is much lower than global segmentation. Local segmentation must be frugal in its demands for pixel data.</p>
+
+<p  style="margin-left: 2%;"><b>(B) global segmentation :</b> Global segmentation is concerned with segmenting a whole image. Global segmentation deals mostly with segments consisting of a relatively large number of pixels. This makes estimated parameter values for global segments more robust.</p>
+
+<p  style="margin-left: 2%;">Image segmentation can be approached from different philosophical perspectives. They are</p>
+
+<p  style="margin-left: 2%;"><b>(i) Region-based segmentation</b></p>
+
+<p  style="margin-left: 2%;">
+Region-based techniques identify groups of spatially connected pixels that satisfy predefined homogeneity or similarity criteria. Region growing and region splitting and merging are examples of this segmentation.
+</p>
+<p  style="margin-left: 2%;"><b>(ii) Edge-based  segmentation</b></p>
+
+<p  style="margin-left: 2%;">
+Edge-based segmentation techniques detect boundaries or discontinuities in an image, such as sudden changes in intensity, color, or texture. By identifying sharp transitions that correspond to object borders, these methods outline separate regions within the image. Common examples include gradient-based operators (such as Sobel, Prewitt, and Roberts) and advanced edge detectors like the Canny edge detector.
 </p>
 
 <figure>
-    <img src="images/img2.png" alt="Region Growing">
-<figcaption class="mobile-caption">
-
-<span class="desktop-only">
-<b>Fig. 2 (a) with seed marks (b) smallest region growing (c) expanded region growing</b>
-</span>
-
-<span class="mobile-only">
-<b>Fig. 2</b>
-(a) with seed marks<br>
-(b) smallest region growing<br>
-(c) expanded region growing
-</span>
-
-</figcaption>
+  <img src="images/figure2.png" alt="Region and edge based segmentation">
+  <figcaption style="text-align: justify;">
+    <b>Figure 2:</b> (a) Image of a constant intensity region (b) Boundary based on intensity discontinuities (c) Result of segmentation (d) Image of a texture region (e) Result of intensity discontinuity computations (note the large number of small edges) (f) Result of segmentation based on region properties.
+  </figcaption>
 </figure>
 
-<h3>Algorithm Steps</h3>
+<h3>Region-Based Segmentation</h3>
+
+<p>
+Region-based segmentation aims to identify connected groups of pixels that share specified properties. Unlike boundary-based approaches, which primarily detect transitions between regions, region-based methods directly construct regions by grouping pixels.
+</p>
+
+<p>The similarity criteria may be based on:</p>
+
+<ul>
+  <li>Intensity values in grayscale images</li>
+  <li>Colour information in colour images</li>
+  <li>Texture similarity</li>
+  <li>Spatial properties</li>
+  <li>Mean intensity difference</li>
+  <li>Statistical properties (variance or standard deviation)</li>
+</ul>
+
+<p>
+Connectivity is essential because pixels with similar properties do not necessarily belong to the same spatial region. Two distant pixels may have identical intensity values but belong to different objects.
+</p>
+
+<h3>Approaches to Region-Based Segmentation</h3>
 
 <ol>
-    <li>
-        <b>Seed Point Selection</b><br>
-        Seed points can be selected manually or automatically using methods like edge detection,
-        corner detection, or region-based statistics.
-        The choice of seed points significantly affects the final segmentation result.
-    </li>
-
-    <li>
-        <b>Defining the Similarity Criteria</b><br>
-        A similarity measure must be defined to determine whether a pixel is similar enough to be included in a region.
-        Common criteria include:
-        <ul>
-            <li>Absolute intensity difference: |I<sub>neighbor</sub> − I<sub>seed</sub>| &lt; T</li>
-            <li>Euclidean distance in colour space</li>
-            <li>Texture similarity</li>
-        </ul>
-    </li>
-
-    <li>
-        <b>Region Growing Process</b><br>
-        The algorithm begins with the seed and checks all neighbouring pixels.
-        If a neighbouring pixel satisfies the similarity condition, it is included in the region,
-        and its own neighbours are checked in the next iteration.
-        The region grows outward until no more pixels meet the criteria.
-    </li>
-
-    <li>
-        <b>Stopping Condition</b><br>
-        The process stops when:
-        <ul>
-            <li>No further pixels meet the inclusion criteria.</li>
-            <li>A maximum region size is reached.</li>
-            <li>All pixels in the image have been classified.</li>
-        </ul>
-        <br>
-        <br>
-    </li>
+  <li>Region Splitting And Merging</li>
+  <li>Region Growing (Bottom-Up Approach)</li>
 </ol>
 
+<h3>Region Growing Segmentation</h3>
 
+<p>
+Region Growing is a region-based image segmentation technique that groups neighbouring pixels or subregions into larger regions based on predefined similarity or homogeneity criteria.
+</p>
+
+<p>
+The basic idea is to start with one or more selected pixels, called seed points, and progressively expand the regions by adding neighbouring pixels that satisfy the specified inclusion criteria. The process continues by examining the neighbours of each newly added pixel until no more pixels satisfy the conditions for inclusion. In this way, the image is partitioned into connected regions having similar characteristics.
+</p>
+
+<p>
+The resulting segmentation could depend heavily on the initial seed chosen and the order in which neighbouring pixels are examined. The selection of homogeneity criteria in image growing depends not only on the problem under consideration but also on the type of image to be segmented. Region-growing algorithms vary depending on the criteria used to decide whether a pixel should be included in the region or not, the connectivity type used to determine neighbours, and the strategy used to visit neighbouring pixels.
+</p>
+
+<p>
+Region Growing is particularly useful when the objects or regions in an image have relatively uniform properties, such as intensity, colour, or texture.
+</p>
+
+<h3>Basic Principle of Region Growing</h3>
+
+<p>
+Region Growing works on the principle that neighbouring pixels belonging to the same object generally have similar characteristics.
+</p>
+
+<p>The algorithm follows an iterative process:</p>
+
+<ol>
+  <li>Select one or more seed points from the input image.</li>
+  <li>Examine the neighbouring pixels of each seed or currently growing region.</li>
+  <li>Evaluate each neighbouring pixel using a predefined similarity criterion.</li>
+  <li>Add pixels that satisfy the criterion to the corresponding region.</li>
+  <li>Update the region properties as new pixels are added.</li>
+  <li>Repeat the process until no additional neighbouring pixels satisfy the inclusion criterion.</li>
+</ol>
+
+<figure>
+  <img src="images/figure3regionSegmentedImage.png" alt="Region growing stages">
+  <figcaption>
+    <b>Figure 3:</b> (a) image with seed marks (b) smallest region growing (c) expanded region growing
+  </figcaption>
+</figure>
+
+<p>
+The final output consists of connected regions whose pixels satisfy the selected homogeneity conditions.The basic process can be represented as
+</p>
+
+<p style="text-align:center; margin-top: 2%;">Seed Pixel ⟶Examine Neighbours⟶Test Similarity⟶Add Similar Pixels⟶Repeat</p>
+
+<h3>Similarity Criteria Used in Region Growing</h3>
+
+<p>
+The inclusion of a neighbouring pixel depends on the homogeneity criterion selected for the application. Region growing can use other statistical properties of a region.
+</p>
+
+<p>Three commonly used criteria are:</p>
+<div  style="margin-left: 2%;">
+<h4>1. Absolute Intensity Difference Criterion</h4>
+
+<p>
+In this approach, the intensity of a candidate pixel is compared directly with the intensity of the initial seed point.
+</p>
+
+<p>
+A pixel is included in the region if the absolute difference between its intensity and the seed intensity is less than or equal to a specified threshold.
+</p>
+
+<p>The predicate is defined as:</p>
+
+<div class="predicate-formula" aria-label="Q(x,y) equals TRUE when absolute I(x,y) minus S is less than or equal to T, otherwise FALSE">
+  <span class="predicate-function"><i>Q</i>(<i>x</i>,<i>y</i>) =</span>
+  <span class="piecewise-bracket">{</span>
+  <span class="piecewise-values">
+    <span>TRUE,</span>
+    <span>|<i>I</i>(<i>x</i>,<i>y</i>) - <i>S</i>| &le; <i>T</i></span>
+    <span>FALSE,</span>
+    <span>otherwise</span>
+  </span>
+</div>
+
+<p>Where:</p>
+
+<ul>
+  <li>I(x,y) = Intensity of the candidate pixel at location (x,y).</li>
+  <li>S = Intensity value of the initial seed point.</li>
+  <li>T = Specified intensity difference threshold.</li>
+  <li>Q(x,y) = Predicate determining whether the candidate pixel satisfies the inclusion criterion.</li>
+</ul>
+
+<p>
+If the absolute intensity difference is within the specified threshold, the pixel is considered similar to the seed and can be included in the region.
+</p>
+
+<p>
+Example: If the seed intensity is 150 and the threshold is 20, candidate pixels having intensity values between 130 and 170 satisfy the similarity criterion.
+</p>
+
+<h4>2. Mean-Based Similarity Criterion</h4>
+
+<p>
+In this approach, the intensity of a candidate pixel is compared with the mean intensity of the currently growing region.
+</p>
+
+<p>A pixel is included if:</p>
+
+<p style="text-align:center;">|I(x,y) - µ<sub>S</sub>| &le; Δ</p>
+
+<p>Where:</p>
+
+<ul>
+  <li>I(x,y) = Intensity of the candidate pixel.</li>
+  <li>µ<sub>S</sub> = Mean intensity of the current region.</li>
+  <li>Δ = Allowed intensity difference.</li>
+</ul>
+
+<p>
+The mean intensity is updated as new pixels are added to the region.
+</p>
+
+<h4>3. Variance-Based Similarity Criterion</h4>
+
+<p>
+In this approach, the variance of the region is used to evaluate its homogeneity.
+</p>
+
+<p>
+A candidate pixel is included if adding it does not increase the region variance beyond a specified limit.
+</p>
+
+<p style="text-align:center;">σ<sup>2</sup><sub>S∪{p}</sub> &le; σ<sup>2</sup><sub>max</sub></p>
+
+<p>Where:</p>
+
+<ul>
+  <li>σ<sup>2</sup><sub>S∪{p}</sub> = Variance of the region after including the candidate pixel.</li>
+  <li>σ<sup>2</sup><sub>max</sub> = Maximum allowable variance.</li>
+</ul>
+
+<p>
+A pixel is accepted if the resulting region maintains the required level of intensity homogeneity.
+</p>
+
+<p>
+Note: The mean-based and variance-based criteria are alternative approaches. The appropriate criterion and its threshold depend on the image characteristics and the application.
+</p>
+</div>
+<h3>Important Factors Affecting Region Growing</h3>
+
+<p>The effectiveness of region growing depends on several factors:</p>
+
+<ol>
+  <li>
+    <b>Seed Point Selection:</b> The initial seed should be located inside the region of interest. Different seed locations may produce different segmentation results.
+  </li>
+</ol>
+
+<figure>
+  <img src="images/figure4seedPoint.png" alt="Seed point selection">
+  <figcaption>
+    <b>Figure 4:</b> (A) Seed Point Selection in the Upper Object, (B) Seed Point Selection in the Lower Object
+  </figcaption>
+</figure>
+
+<ol start="2">
+  <li>
+    <b>Similarity Criterion:</b> The selected criterion determines which neighbouring pixels are eligible for inclusion.
+  </li>
+  <li>
+    <b>Threshold Selection:</b> A threshold that is too small may produce incomplete regions, whereas a threshold that is too large may include pixels from neighbouring regions.
+  </li>
+</ol>
+
+<figure>
+  <img style="max-width: 50%;" src="images/figure5thresold.png" alt="Region growing threshold results">
+  <figcaption>
+    <b>Figure 5:</b> Region-growing results obtained using different Thresold
+  </figcaption>
+</figure>
+
+<ol start="4">
+  <li>
+    <b>Connectivity:</b> Connectivity determines which neighbouring pixels are considered during region expansion. Two commonly used connectivity types are:
+  </li>
+</ol>
+
+<ul>
+  <li>
+    <b>4-Connectivity:</b> In 4-connectivity, a pixel is connected to its four immediate horizontal and vertical neighbours.The neighbouring positions are:
+    <p style="text-align:center;">(x - 1,y), (x + 1,y), (x,y - 1), (x,y + 1)</p>
+  </li>
+  <li>
+    <b>8-Connectivity:</b> In 8-connectivity, a pixel is connected to all eight surrounding neighbours, including the four diagonal neighbours.The neighbouring positions include:
+    <p style="text-align:center;">(x + i, y + j)</p>
+    <p style="text-align:center;">Where i,j &isin; {-1,0,1}, (i,j) &ne; (0,0)</p>
+  </li>
+</ul>
+
+<figure>
+  <img src="images/figure6neighbourhoods.png" alt="4-neighbourhood and 8-neighbourhood structures">
+  <figcaption>
+    <b>Figure 6:</b> 4-neighbourhood and 8-neighbourhood structures.
+  </figcaption>
+</figure>
+
+<ol start="5">
+  <li>
+    <b>Neighbour Examination Strategy:</b> For your fixed-seed implementation, changing the order of neighbour examination does not change the final segmentation mask, provided the same connectivity and inclusion criterion are used. It changes the order in which pixels are processed.
+  </li>
+</ol>
+
+<h3>Advantages of Region Growing</h3>
+
+<ul>
+  <li>Produces connected regions with well-defined and continuous boundaries.</li>
+  <li>Can incorporate different similarity and homogeneity criteria.</li>
+  <li>Consider both pixel properties and spatial connectivity.</li>
+  <li>Can be effective in segmenting objects with relatively uniform intensity or colour.</li>
+  <li>Provides flexibility through different seed-selection and neighbourhood strategies.</li>
+</ul>
+
+<h3>Limitations of Region Growing</h3>
+
+<ul>
+  <li>Segmentation results may depend heavily on the initial seed selection.</li>
+  <li>The order in which neighbouring pixels are examined can affect the resulting regions.</li>
+  <li>The choice of similarity criterion significantly influences segmentation quality.</li>
+  <li>Noise and intensity variations can cause incorrect pixel inclusion.</li>
+  <li>Region leakage may occur when neighbouring objects have similar properties.</li>
+  <li>Processing time may increase for large images and complex inclusion criteria.</li>
+</ul>
+
+<h3>Applications of Region Growing</h3>
+
+<p>
+Region growing is used in applications where meaningful image structures can be identified through spatial connectivity and selected image characteristics. There are various image-processing applications, including:
+</p>
+
+<ul>
+  <li>Medical image segmentation.</li>
+  <li>Satellite image analysis.</li>
+  <li>Industrial inspection and defect detection.</li>
+  <li>Object extraction from grayscale images.</li>
+  <li>Identification of connected regions in scientific images.</li>
+</ul>
 
 </div>
 

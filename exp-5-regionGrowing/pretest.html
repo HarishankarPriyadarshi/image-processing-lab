@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -835,247 +835,26 @@ main{
 <script>
 /* ------------------ 20 QUESTIONS ------------------ */
 const questions = [
-  {
-    id: 1,
-    text: "What is the primary goal of image segmentation in image processing?",
-    choices: [
-      "A. To reduce the bit depth of an image",
-      "B. To partition an image into meaningful and distinct regions for further analysis",
-      "C. To convert a color image into a frequency-domain representation",
-      "D. To enhance edge sharpness using spatial filters"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 2,
-    text: "In the watershed algorithm's topographic analogy, which type of pixels correspond to valleys?",
-    choices: [
-      "A. High-intensity (bright) pixels",
-      "B. Edge-detected pixels",
-      "C. Low-intensity (dark) pixels",
-      "D. Pixels located at the image boundary"
-    ],
-    answer: "C",
-    selected: null
-  },
-  {
-    id: 3,
-    text: "What is a catchment basin in the context of the watershed model?",
-    choices: [
-      "A. A region surrounding a local minimum where water would naturally accumulate",
-      "B. The ridge that separates two distinct image objects",
-      "C. A pixel with the maximum intensity value in the entire image",
-      "D. The outer border of the input image"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 4,
-    text: "A watershed line in image segmentation is best described as:",
-    choices: [
-      "A. A horizontal scan line drawn across the image for analysis",
-      "B. The single lowest-elevation point across the topographic surface",
-      "C. A connected set of pixels sharing the maximum intensity value",
-      "D. The boundary separating two adjacent catchment basins"
-    ],
-    answer: "D",
-    selected: null
-  },
-  {
-    id: 5,
-    text: "Which of the following best describes the flooding process in the watershed algorithm?",
-    choices: [
-      "A. Water flows downward from peaks and collects uniformly at the bottom",
-      "B. Water rises simultaneously from all local minima and a dam is constructed wherever two rising bodies of water are about to meet",
-      "C. Water is sprayed uniformly from above until all pixels are saturated",
-      "D. Water fills only the edge pixels detected by a gradient operator"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 6,
-    text: "A binary image is defined as:",
-    choices: [
-      "A. An image whose pixel values are restricted to only two levels, typically 0 and 1 (or 0 and 255)",
-      "B. An image encoded using exactly two color channels",
-      "C. An image represented entirely in the frequency domain",
-      "D. An image with two separate spatial planes"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 7,
-    text: "A local minimum in a grayscale image viewed as a topographic surface is a pixel that:",
-    choices: [
-      "A. Has an intensity exactly equal to the global image average",
-      "B. Is the single pixel with the lowest intensity across the entire image",
-      "C. Has an intensity strictly lower than all of its immediate neighbors",
-      "D. Is located at the geometric center of the image"
-    ],
-    answer: "C",
-    selected: null
-  },
-  {
-    id: 8,
-    text: "Over-segmentation in watershed analysis occurs when:",
-    choices: [
-      "A. The algorithm produces too few catchment basins for the image content",
-      "B. Watershed lines are incorrectly positioned during the flooding",
-      "C. Two adjacent basins are merged prematurely into a single region",
-      "D. An excessive number of small catchment basins form due to noise-induced local minima"
-    ],
-    answer: "D",
-    selected: null
-  },
-  {
-    id: 9,
-    text: "Which preprocessing operation is most effective for suppressing noise-induced local minima before applying the watershed algorithm?",
-    choices: [
-      "A. Histogram equalization",
-      "B. Morphological smoothing (opening or closing)",
-      "C. Discrete Fourier transform",
-      "D. Bit-plane slicing"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 10,
-    text: "How does the distance transform assist in separating overlapping objects prior to watershed segmentation?",
-    choices: [
-      "A. It creates intensity peaks at the centers of objects, making them identifiable as distinct local maxima suitable for flooding",
-      "B. It removes all background pixels from the image before segmentation",
-      "C. It directly assigns unique color labels to each separated object",
-      "D. It enhances the contrast at object boundaries without modifying the interior"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 11,
-    text: "The watershed algorithm is classified under which category of image segmentation?",
-    choices: [
-      "A. Edge-based segmentation",
-      "B. Threshold-based segmentation",
-      "C. Region-based segmentation",
-      "D. Feature-space clustering segmentation"
-    ],
-    answer: "C",
-    selected: null
-  },
-  {
-    id: 12,
-    text: "In the output marker image produced by the watershed algorithm, pixels forming the watershed boundaries are conventionally labeled with:",
-    choices: [
-      "A. 0",
-      "B. 255",
-      "C. 1",
-      "D. -1"
-    ],
-    answer: "D",
-    selected: null
-  },
-  {
-    id: 13,
-    text: "In a 3D topographic surface representation of a grayscale image used in the watershed algorithm, the Z-axis represents:",
-    choices: [
-      "A. The pixel intensity value at that spatial location",
-      "B. The time of image acquisition",
-      "C. The color channel index of the pixel",
-      "D. The spatial frequency of the image at that point"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 14,
-    text: "Which of the following is NOT a typical application domain of watershed image segmentation?",
-    choices: [
-      "A. Medical image analysis for cell or nucleus counting",
-      "B. Industrial surface defect inspection",
-      "C. Audio signal frequency-band decomposition",
-      "D. Remote sensing imagery for land-cover classification"
-    ],
-    answer: "C",
-    selected: null
-  },
-  {
-    id: 15,
-    text: "In binary image analysis, 4-connectivity means that a pixel is connected to:",
-    choices: [
-      "A. All 8 of its surrounding neighbors, including diagonal ones",
-      "B. Only its 4 direct horizontal and vertical neighbors",
-      "C. Four pixels that together form one super-pixel unit",
-      "D. Exactly four other pixels sharing the same intensity value"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 16,
-    text: "A regional minimum in a grayscale image is defined as:",
-    choices: [
-      "A. A single pixel possessing the globally lowest intensity in the entire image",
-      "B. Any pixel whose intensity falls below the global image mean",
-      "C. A connected set of pixels all sharing the same intensity level, lower than all surrounding pixels outside the set",
-      "D. A pixel located at one of the four corners of the image"
-    ],
-    answer: "C",
-    selected: null
-  },
-  {
-    id: 17,
-    text: "When the gradient magnitude image is used as the topographic surface in watershed segmentation, which type of regions typically correspond to high ridges (peaks)?",
-    choices: [
-      "A. Strong edges and object boundary regions",
-      "B. Uniform texture regions with nearly constant intensity",
-      "C. Image background areas far from any object",
-      "D. Regions where the gradient value is exactly zero"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 18,
-    text: "In the flooding analogy, the water level is conceptually equivalent to:",
-    choices: [
-      "A. The intensity threshold value up to which basins are being progressively flooded",
-      "B. The total number of pixels assigned to each basin at any given moment",
-      "C. The spatial resolution of the input image",
-      "D. The final number of segments produced in the output"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 19,
-    text: "What is the fundamental distinction between region-based segmentation and edge-based segmentation?",
-    choices: [
-      "A. Region-based methods work only on binary images, while edge-based methods require grayscale images",
-      "B. Region-based methods group pixels with similar properties into coherent regions, while edge-based methods detect pixel-level intensity discontinuities",
-      "C. Edge-based methods consistently produce more accurate boundaries than region-based methods",
-      "D. Region-based methods are computationally faster than edge-based methods in all scenarios"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 20,
-    text: "What is the expected effect on watershed segmentation when the number of local minima in the image increases significantly?",
-    choices: [
-      "A. The number of resulting catchment basins decreases proportionally",
-      "B. More catchment basins form, increasing the likelihood of over-segmentation",
-      "C. The watershed boundary lines become progressively smoother",
-      "D. The algorithm reaches its final result more quickly"
-    ],
-    answer: "B",
-    selected: null
-  },
-
+  { id: 1, text: "In a conventional 8-bit grayscale image, what is the possible intensity range?", choices: ["a) 0 to 1", "b) 0 to 100", "c) 0 to 255", "d) 1 to 512"], answer: "C", selected: null },
+  { id: 2, text: "Which intensity value generally represents white in an 8-bit grayscale image?", choices: ["a) 0", "b) 64", "c) 128", "d) 255"], answer: "D", selected: null },
+  { id:3, text: "What is the primary objective of image segmentation?", choices: ["a) To increase image resolution", "b) To divide an image into meaningful regions or objects", "c) To change the image file format", "d) To reduce the image dimensions"], answer: "B", selected: null },
+  { id: 4, text: "Which of the following is an example of region-based segmentation?", choices: ["a) Sobel edge detection", "b) Prewitt edge detection", "c) Region Growing", "d) Roberts edge detection"], answer: "C", selected: null },
+  { id: 5, text: "Region-based segmentation primarily groups pixels based on:", choices: ["a) Spatial connectivity and similarity properties", "b) File size and image format", "c) Image compression ratio", "d) Display resolution"], answer: "A", selected: null },
+  { id: 6, text: "Which of the following is an example of an edge-based segmentation technique?", choices: ["a) Region Growing", "b) Region Splitting", "c) Region Merging", "d) Canny Edge Detection"], answer: "D", selected: null },
+  { id: 7, text: "What is the primary characteristic used to identify an edge in an image?", choices: ["a) Sudden change in image intensity", "b) Constant intensity throughout the image", "c) Image dimensions", "d) Pixel coordinates"], answer: "A", selected: null },
+  { id: 8, text: "What is a seed point in a region growing?", choices: ["a) A pixel selected as the starting point for region expansion", "b) The last pixel processed by the algorithm", "c) A pixel that always belongs to the background", "d) A pixel having maximum intensity"], answer: "A", selected: null },
+  { id: 9, text: "Why is a seed point selected in a region growing?", choices: ["a) To determine the image resolution", "b) To provide an initial reference for region expansion", "c) To calculate the image histogram only", "d) To remove all image noise"], answer: "B", selected: null },
+  { id: 10, text: "Which property is commonly used to determine whether neighbouring pixels belong to the same region?", choices: ["a) Pixel intensity similarity", "b) File extension", "c) Image dimensions", "d) Display brightness setting"], answer: "A", selected: null },
+  { id: 11, text: "What does pixel connectivity describe?", choices: ["a) The relationship between neighbouring pixels", "b) The number of colours in an image", "c) The image compression method", "d) The total number of image files"], answer: "A", selected: null },
+  { id: 12, text: "How many immediate neighbours are considered in 4-connectivity?", choices: ["a) 2", "b) 4", "c) 6", "d) 8"], answer: "B", selected: null },
+  { id: 13, text: "Which additional neighbours are included in 8-connectivity compared with 4-connectivity?", choices: ["a) Distant pixels", "b) Diagonal neighbours", "c) Pixels outside the image", "d) Pixels having identical coordinates"], answer: "B", selected: null },
+  { id: 14, text: "What is the purpose of a threshold in image processing?", choices: ["a) To define a limit for a specified comparison or decision", "b) To determine the image file name", "c) To change pixel coordinates", "d) To specify the image dimensions"], answer: "A", selected: null },
+  { id: 15, text: "What is the absolute difference between intensity values 120 and 150?", choices: ["a) 20", "b) 25", "c) 30", "d) 270"], answer: "C", selected: null },
+  { id: 16, text: "Which data structure follows the First-In, First-Out (FIFO) principle?", choices: ["a) Stack", "b) Queue", "c) Tree", "d) Graph"], answer: "B", selected: null },
+  { id: 17, text: "What does a connected region mean in an image?", choices: ["a) A group of pixels connected through a specified neighbourhood relationship", "b) A group of pixels located anywhere in the image", "c) A group of pixels having different dimensions", "d) A group of pixels selected randomly"], answer: "A", selected: null },
+  { id: 18, text: "Which of the following can influence the result of region growing?", choices: ["a) Seed selection", "b) Similarity criterion", "c) Connectivity", "d) All of the above"], answer: "D", selected: null },
+  { id: 19, text: "What may happen when the similarity threshold is too high?", choices: ["a) The region may include pixels from neighbouring objects", "b) No pixel can be selected as a seed", "c) The image resolution automatically increases", "d) All pixel intensities become zero"], answer: "A", selected: null },
+  { id: 20, text: "Which of the following is a common application of region growing?", choices: ["a) Medical image segmentation", "b) Audio compression", "c) Text formatting", "d) Network routing"], answer: "A", selected: null }
 ];
 
 /* ------------------ SETTINGS ------------------ */

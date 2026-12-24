@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -834,246 +834,26 @@ main{
 <script>
 /* ------------------ 20 QUESTIONS ------------------ */
 const questions = [
-  {
-    id: 1,
-    text: "In the simulation, which stage directly visualizes the topographic structure of the binary input image as a three-dimensional terrain of voxels?",
-    choices: [
-      "A. The terrain generation stage",
-      "B. The flooding stage",
-      "C. The boundary marking stage",
-      "D. The final composite output stage"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 2,
-    text: "In the terrain stage of the simulation, what do the green voxels represent?",
-    choices: [
-      "A. Background pixels of the binary input image",
-      "B. Watershed boundary locations detected by the algorithm",
-      "C. Foreground pixels of the binary image elevated as three-dimensional terrain",
-      "D. Water-filled regions that have already been flooded"
-    ],
-    answer: "C",
-    selected: null
-  },
-  {
-    id: 3,
-    text: "The rising water animation in the simulation's flooding stage most directly demonstrates which watershed concept?",
-    choices: [
-      "A. Edge detection through gradient computation",
-      "B. Histogram equalization of pixel intensity values",
-      "C. The progressive filling of catchment basins upward from the lowest terrain regions",
-      "D. Morphological dilation of foreground objects in the binary image"
-    ],
-    answer: "C",
-    selected: null
-  },
-  {
-    id: 4,
-    text: "In the flooding stage of the simulation, which color represents water and what watershed concept does this visualization convey?",
-    choices: [
-      "A. Red; it marks watershed boundary regions that prevent basin merging",
-      "B. Green; it shows the extended foreground region post-flooding",
-      "C. Yellow; it highlights structurally unstable regions of the terrain",
-      "D. Cyan/blue; it shows regions actively being filled as catchment basins during the simulated flooding process"
-    ],
-    answer: "D",
-    selected: null
-  },
-  {
-    id: 5,
-    text: "In the final stage of the simulation, what do the red lines represent?",
-    choices: [
-      "A. Flooded regions",
-      "B. Watershed boundaries separating regions",
-      "C. Terrain peaks",
-      "D. Background pixels"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 6,
-    text: "After completing the simulation, a student correctly identifies the sequence of its three stages as:",
-    choices: [
-      "A. Flooding → Boundary marking → Terrain generation",
-      "B. Terrain generation → Flooding → Boundary (watershed line) marking",
-      "C. Boundary marking → Flooding → Terrain generation",
-      "D. Terrain generation → Boundary marking → Flooding"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 7,
-    text: "The flooded regions separated by red watershed lines in the final simulation stage correspond to:",
-    choices: [
-      "A. Distinct segmented regions or individual objects present in the binary input image",
-      "B. Individual pixels of the input image considered one at a time",
-      "C. Noise components that were removed during preprocessing",
-      "D. Separate color channels of the original image"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 8,
-    text: "In the terrain visualization, empty gaps between clusters of terrain voxels represent which topographic feature?",
-    choices: [
-      "A. Peaks or elevated ridges in the image intensity surface",
-      "B. Watershed boundary lines running through the terrain",
-      "C. Additional foreground objects not yet rendered",
-      "D. Valleys where water would naturally accumulate, forming catchment basins"
-    ],
-    answer: "D",
-    selected: null
-  },
-  {
-    id: 9,
-    text: "Which statement best explains the relationship between terrain valleys and the final segmented regions?",
-    choices: [
-      "A. Terrain valleys are discarded and play no role in the segmentation process",
-      "B. Terrain valleys form catchment basins — the regions where water collects — which directly define the final segmented areas",
-      "C. Terrain valleys correspond exactly to the red watershed boundary lines",
-      "D. Terrain valleys represent the highest-intensity peaks in the topographic surface"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 10,
-    text: "What would be the most likely effect on segmentation if the water level were raised high enough to flood the entire terrain uniformly?",
-    choices: [
-      "A. Adjacent basins would merge as water overflows connecting ridges, potentially reducing the number of distinct segmented regions",
-      "B. More distinct watershed boundary lines would appear throughout the terrain",
-      "C. New terrain voxels would be generated automatically to compensate",
-      "D. The simulation would stop and reset to the initial stage"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 11,
-    text: "Why are watershed boundaries important in image segmentation?",
-    choices: [
-      "A. They separate neighboring regions",
-      "B. They increase image brightness",
-      "C. They remove background pixels",
-      "D. They smooth the image"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 12,
-    text: "Why are elevated regions still visible even after the flooding process is completed?",
-    choices: [
-      "A. Water is removed from the terrain after flooding",
-      "B. Elevated regions lie above the water level and remain exposed",
-      "C. The terrain height decreases automatically",
-      "D. Watershed boundaries absorb the water"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 13,
-    text: "What is the primary purpose of representing an image as a topographic surface in watershed segmentation?",
-    choices: [
-      "A. To compress the image size",
-      "B. To enable flooding-based region separation",
-      "C. To increase image brightness",
-      "D. To smooth object boundaries"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 14,
-    text: "Which characteristic of a valley makes it suitable for forming a catchment basin?",
-    choices: [
-      "A. It has the highest intensity values",
-      "B. It acts as a local minimum where water accumulates",
-      "C. It always lies on the image boundary",
-      "D. It contains watershed lines only"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 15,
-    text: "What would happen if watershed boundaries were not introduced when two flooded basins met?",
-    choices: [
-      "A. The terrain height would increase",
-      "B. The basins would merge into a single region",
-      "C. Water would stop rising immediately",
-      "D. Additional local minima would be created"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 16,
-    text: "Which statement best describes the relationship between catchment basins and segmented regions?",
-    choices: [
-      "A. Each catchment basin corresponds to a distinct segmented region",
-      "B. Catchment basins represent image noise",
-      "C. Multiple catchment basins always form one segment",
-      "D. Catchment basins are independent of segmentation"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 17,
-    text: "Why is the flooding process considered a region-based segmentation approach?",
-    choices: [
-      "A. Because it directly detects edges using gradients",
-      "B. Because regions are formed by grouping connected pixels belonging to the same basin",
-      "C. Because each pixel is processed independently",
-      "D. Because it uses thresholding alone"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 18,
-    text: "Which property of watershed segmentation makes it particularly useful for separating touching objects?",
-    choices: [
-      "A. It relies only on global threshold values",
-      "B. It uses topological information and basin formation",
-      "C. It ignores pixel connectivity",
-      "D. It requires color images only"
-    ],
-    answer: "B",
-    selected: null
-  },
-  {
-    id: 19,
-    text: "Why can noisy images lead to excessive segmentation when applying the basic watershed algorithm?",
-    choices: [
-      "A. Noise creates many additional local minima and catchment basins",
-      "B. Noise increases the water level uniformly",
-      "C. Noise eliminates watershed lines",
-      "D. Noise causes all regions to merge together"
-    ],
-    answer: "A",
-    selected: null
-  },
-  {
-    id: 20,
-    text: "Which sequence correctly represents the conceptual stages of watershed segmentation?",
-    choices: [
-      "A. Boundary detection → Terrain formation → Flooding",
-      "B. Flooding → Terrain formation → Region merging",
-      "C. Terrain formation → Flooding → Watershed boundary detection",
-      "D. Thresholding → Edge detection → Flooding"
-    ],
-    answer: "C",
-    selected: null
-  }
+  { id: 1, text: "In region growing, what is the primary role of the selected seed pixel?", choices: ["a) It determines the image dimensions", "b) It provides the initial reference for region expansion", "c) It identifies all image boundaries", "d) It determines the number of pixels in the image"], answer: "B", selected: null },
+  { id: 2, text: "In the fixed-seed intensity difference approach used in this experiment, a candidate pixel is accepted when:", choices: ["a) I(p)+I(seed)T", "b) |I(p)-I(seed)|T", "c) I(p)I(seed)T", "d) I(p)=T"], answer: "B", selected: null },
+  { id: 3, text: "A seed pixel has an intensity of 150 and the threshold is 20. Which candidate intensity satisfies the inclusion criterion?", choices: ["a) 125", "b) 129", "c) 175", "d) 180"], answer: "C", selected: null },
+  { id: 4, text: "If the seed intensity is 100 and the threshold is 25, what is the valid intensity interval for a candidate pixel?", choices: ["a) 0 to 25", "b) 25 to 100", "c) 75 to 125", "d) 100 to 125"], answer: "C", selected: null },
+  { id: 5, text: "The seed intensity is 120, the candidate intensity is 145, and the threshold is 25. What will be the decision?", choices: ["a) Reject, because the difference is 25", "b) Accept, because the difference is equal to the threshold", "c) Reject, because the candidate intensity is higher", "d) Accept, only if the candidate is a diagonal neighbour"], answer: "B", selected: null },
+  { id: 6, text: "The seed intensity is 100 and the candidate intensity is 135. If the threshold is 30, what is the result?", choices: ["a) Accepted", "b) Rejected", "c) Accepted only under 4-connectivity", "d) Accepted only under 8-connectivity"], answer: "B", selected: null },
+  { id: 7, text: "In the fixed-seed implementation, the intensity of a candidate pixel is compared with:", choices: ["a) The intensity of the previously processed pixel", "b) The average intensity of all accepted pixels", "c) The intensity of the original seed pixel", "d) The maximum intensity of the image"], answer: "C", selected: null },
+  { id: 8, text: "What happens when the threshold is increased while keeping the seed and connectivity unchanged?", choices: ["a) Fewer pixels can satisfy the intensity criterion", "b) More candidate pixels can satisfy the intensity criterion", "c) The seed pixel changes automatically", "d) The image dimensions decrease"], answer: "B", selected: null },
+  { id: 9, text: "What is the likely effect of selecting a very low threshold?", choices: ["a) The algorithm may produce a smaller or incomplete region", "b) The algorithm always includes the entire image", "c) The algorithm ignores the seed pixel", "d) The algorithm automatically changes to 8-connectivity"], answer: "A", selected: null },
+  { id: 10, text: "Consider a candidate pixel that satisfies the intensity criterion but is not connected to the currently growing region. Will it be included by the seed-based BFS process?", choices: ["a) Yes, because intensity similarity alone is sufficient", "b) No, because spatial connectivity is also required", "c) Yes, if its intensity is equal to the seed", "d) No, because only the seed pixel can be included"], answer: "B", selected: null },
+  { id: 11, text: "Two diagonal pixels have similar intensities but are not connected through horizontal or vertical neighbours. Which connectivity may allow the diagonal relationship to be considered directly?", choices: ["a) 4-connectivity", "b) 8-connectivity", "c) Neither connectivity", "d) Both only when the threshold is zero"], answer: "B", selected: null },
+  { id: 12, text: "What is the main difference between 4-connectivity and 8-connectivity in the simulation?", choices: ["a) 4-connectivity considers only diagonal neighbours", "b) 8-connectivity considers only horizontal neighbours", "c) 8-connectivity additionally considers diagonal neighbours", "d) Both consider exactly the same neighbours"], answer: "C", selected: null },
+  { id: 13, text: "A pixel has intensity 100. Its diagonal neighbour has intensity 105. The threshold is 10. Which statement is correct?", choices: ["a) The diagonal neighbour can be considered under 4-connectivity", "b) The diagonal neighbour can be considered under 8-connectivity", "c) The diagonal neighbour is always rejected", "d) The diagonal neighbour is included regardless of connectivity"], answer: "B", selected: null },
+  { id: 14, text: "Why is a queue used in the BFS-based region-growing process?", choices: ["a) To store the pixels waiting to be processed", "b) To store only rejected pixels", "c) To calculate the image histogram", "d) To sort pixels according to intensity"], answer: "A", selected: null },
+  { id: 15, text: "What happens when a candidate neighbour satisfies the fixed-seed inclusion criterion and has not been visited?", choices: ["a) It is added to the growing region and the queue", "b) It is removed from the image", "c) It becomes the new seed automatically", "d) It is permanently marked as background"], answer: "A", selected: null },
+  { id: 16, text: "What does the testing neighbour represent in the simulation?", choices: ["a) A neighbouring pixel being evaluated for inclusion in the region", "b) A pixel that is always accepted", "c) The original seed pixel", "d) A pixel outside the image boundary"], answer: "A", selected: null },
+  { id: 17, text: "Suppose a pixel is intensity-similar to the seed but is separated from it by pixels that fail the inclusion criterion. What is the expected result?", choices: ["a) The pixel is included because its intensity is similar", "b) The pixel is included under every connectivity type", "c) The pixel is not reached as part of the connected growing region", "d) The pixel automatically becomes a second seed"], answer: "C", selected: null },
+  { id: 18, text: "Which statement correctly describes the difference between fixed-seed and mean-based similarity criteria?", choices: ["a) Fixed-seed compares candidates with the original seed intensity, whereas mean-based compares candidates with the current region mean", "b) Both always compare candidates with the brightest pixel", "c) Fixed-seed uses variance, whereas mean-based uses connectivity", "d) Both use only spatial coordinates"], answer: "A", selected: null },
+  { id: 19, text: "Why can region growing suffer from region leakage?", choices: ["a) Neighbouring objects may have similar intensity characteristics and satisfy the inclusion criterion", "b) The image contains no pixels", "c) The algorithm always uses 4-connectivity", "d) The queue cannot store pixel coordinates"], answer: "A", selected: null },
+  { id: 20, text: "A user selects a seed inside a tumour-like region in a medical image. Which factor is particularly important for obtaining a meaningful segmentation?", choices: ["a) Selecting an appropriate seed, similarity threshold, and connectivity", "b) Increasing the image file size", "c) Selecting the maximum possible threshold in every case", "d) Ignoring spatial connectivity"], answer: "A", selected: null }
 ];
 /* ------------------ SETTINGS ------------------ */
 const size = 5; // number of questions shown per refresh
