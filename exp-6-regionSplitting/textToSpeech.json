@@ -1,0 +1,20 @@
+{
+  "_timingNote": "Existing Aim and legacy Apply offsets are retained. Updated Procedure and Theory sentence timings are null placeholders; after recording each WAV, replace every null start/end with the measured sentence offsets in seconds.",
+  "e6.para.aim": [
+    { "start": null, "end": null }
+  ],
+  "e6.para.procedure": [],
+  "e6.para.intro": [],
+  "e6.para.classification": [],
+  "e6.para.regionBasedSegmentation": [],
+  "e6.para.regionSplittingSegmentation": [],
+  "e6.para.homogeneity": [],
+  "e6.para.homogeneityMean": [],
+  "e6.para.homogeneityStandardDeviation": [],
+  "e6.para.splitting": [],
+  "e6.para.merging": [],
+  "e6.para.algorithm": [],
+  "e6.para.example": [],
+  "e6.para.importantFactor": [],
+  "e6.para.application": []
+}
