@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -1019,47 +1019,26 @@ Region Splitting and Merging Segmentation
 <script>
 /* ------------------ 20 QUESTIONS ------------------ */
 const questions = [
-
-{id:1,text:'In the simulation, when the kernel is positioned at a pixel during dilation and the explanation reads "Hit — Output = 1", what condition was satisfied?',choices:['A) All kernel positions overlapped with background pixels','B) At least one foreground pixel value 1 was found under a kernel element marked 1','C) The center pixel of the kernel was exactly 0','D) No foreground pixel was found under the kernel'],answer:'B',selected:null},
-
-{id:2,text:'During the erosion animation, the explanation shows "Miss — Output = 0" at a certain pixel. What does this mean?',choices:['A) The kernel found at least one foreground pixel in its neighborhood','B) The kernel successfully fit entirely within the foreground','C) At least one position required by the kernel contained a background pixel 0, so the kernel did not fit','D) The current pixel was outside the padded boundary'],answer:'C',selected:null},
-
-{id:3,text:'After applying dilation using a 3×3 structuring element to a 5×5 white square, why does the white square become thicker and larger?',choices:['A) Dilation sets output pixels to 1 whenever the kernel overlaps any foreground pixel, causing the white region to expand outward','B) Dilation removes black pixels from the image completely','C) Dilation inverts foreground and background regions','D) Dilation applies Gaussian smoothing before thresholding'],answer:'A',selected:null},
-
-{id:4,text:'After applying erosion using a 3×3 structuring element to a 7×7 white square, why does the white region shrink?',choices:['A) Erosion converts all boundary pixels to 1','B) Erosion sets a pixel to 1 only when the structuring element fits completely inside the foreground region; boundary pixels that fail this condition become 0','C) Erosion doubles the size of the black region by adding additional padding','D) Erosion replaces all foreground pixels with the value of the center pixel'],answer:'B',selected:null},
-
-{id:5,text:'During Opening, after erosion followed by dilation, what happens to isolated single-pixel white noise points around a large white object?',choices:['A) The object becomes larger than the original','B) The object returns approximately to its original shape while most isolated noise pixels disappear','C) The image becomes completely black','D) The object doubles in size in all directions'],answer:'B',selected:null},
-
-{id:6,text:'If you apply Closing to a binary image with a small hole inside a white object, what would you observe?',choices:['A) The hole grows larger','B) The hole disappears because dilation fills it, and subsequent erosion restores the outer boundary','C) The entire object is removed','D) The hole is converted to a bright white spot'],answer:'B',selected:null},
-
-{id:7,text:'The simulation uses a 9×9 padded grid for a 7×7 input image. What is the purpose of this padding?',choices:['A) To increase image resolution','B) To ensure the 3×3 kernel can be centered on every pixel of the actual 7×7 image without going out of bounds','C) To apply bilateral filtering at the borders','D) To allow the kernel to exceed the image boundary intentionally'],answer:'B',selected:null},
-
-{id:8,text:'During dilation, a pixel that was originally 0 becomes 1 in the output. What is the most likely reason?',choices:['A) The kernel performed an averaging operation','B) A neighboring foreground pixel was within the kernel reach, causing the output to be set to 1','C) All surrounding pixels were also 0','D) The padding replaced the pixel value'],answer:'B',selected:null},
-
-{id:9,text:'In morphological edge detection, applying erosion to an image and then subtracting the result from the original produces:',choices:['A) A smoothed version of the image','B) The interior of all objects','C) The boundary pixels of the original foreground objects','D) A fully black image'],answer:'C',selected:null},
-
-{id:10,text:'If a larger kernel is used instead of a 3×3 kernel in erosion, what is expected?',choices:['A) The foreground objects shrink less','B) The foreground objects shrink more because more boundary pixels fail the fit condition','C) The image remains unchanged','D) The processing time decreases'],answer:'B',selected:null},
-
-{id:11,text:'After applying Opening with a 3×3 kernel to isolated single-pixel white dots on a black background, what would you expect?',choices:['A) The single-pixel dots grow into 3×3 squares','B) The single-pixel dots are removed because they cannot survive the initial erosion step','C) The single-pixel dots remain unchanged','D) New dots appear where there were none'],answer:'B',selected:null},
-
-{id:12,text:'If you apply dilation twice in succession to the same binary image, how would the result compare to a single dilation?',choices:['A) Double dilation produces the same result as a single dilation','B) Double dilation expands the foreground region further than a single dilation','C) Double dilation shrinks the image compared to single dilation','D) Double dilation removes all foreground pixels'],answer:'B',selected:null},
-
-{id:13,text:'In morphological operations, the term "Hit" in the simulation explanation refers to:',choices:['A) A collision between the kernel and the image boundary','B) A successful match condition that sets the output pixel to 1','C) An error in the processing pipeline','D) A case where the output pixel is set to 0'],answer:'B',selected:null},
-
-{id:14,text:'Comparing dilation and erosion on the same binary image, which statement is always true?',choices:['A) The dilated image has fewer white pixels than the eroded image','B) The eroded image has more white pixels than the dilated image','C) The dilated image has an equal or greater number of white pixels compared to the eroded image','D) Both operations produce identical output images'],answer:'C',selected:null},
-
-{id:15,text:'Which operation and kernel size would produce the most aggressive removal of fine details and thin structures?',choices:['A) Dilation with a 3×3 cross kernel','B) Erosion with a small 1×1 kernel','C) Erosion with a large 5×5 or 7×7 kernel','D) Closing with a 1×1 kernel'],answer:'C',selected:null},
-
-{id:16,text:'Which morphological operation would best restore the original size of objects after erosion has been applied to remove noise?',choices:['A) Applying another round of erosion','B) Applying dilation, completing the Opening sequence','C) Applying a Gaussian filter','D) Applying histogram equalization'],answer:'B',selected:null},
-
-{id:17,text:'A 3×3 kernel with all elements equal to 1 is called a:',choices:['A) Cross-shaped kernel','B) Diamond kernel','C) Square or rectangular kernel','D) Sparse kernel'],answer:'C',selected:null},
-
-{id:18,text:'Which application would most benefit from morphological closing?',choices:['A) Separating overlapping characters in a printed document','B) Filling cracks or small gaps in the outline of a scanned signature','C) Detecting isolated dust particles in a microscopy image','D) Thinning elongated objects'],answer:'B',selected:null},
-
-{id:19,text:'Which effect of erosion makes it useful for separating two objects that are barely touching each other?',choices:['A) It fills gaps between objects','B) It removes boundary pixels, which can break a thin connection between objects','C) It expands both objects uniformly','D) It inverts the pixel values'],answer:'B',selected:null},
-
-{id:20,text:'What does zero-padding around a binary image accomplish during morphological processing?',choices:['A) It increases the brightness of boundary pixels','B) It provides a border of background pixels so the kernel can be centered on every pixel, including edge pixels','C) It converts the image from binary to grayscale','D) It adds extra foreground pixels around the image'],answer:'B',selected:null},
-
+{id:1,text:'In region splitting and merging, what is considered the initial region before splitting begins?',choices:['a) A randomly selected pixel','b) The entire input image','c) The smallest possible image block','d) A manually selected seed point'],answer:'B',selected:null},
+{id:2,text:'Let P(R) be the homogeneity predicate for a region R. If P(R) = FALSE during the splitting process, what should happen?',choices:['a) The region is immediately discarded','b) The region is assigned a random intensity','c) The region is subdivided into four smaller regions','d) The entire image is converted into a binary image'],answer:'C',selected:null},
+{id:3,text:'In a quadtree representation of region splitting, what does the root node represent?',choices:['a) The entire input image','b) A single pixel','c) The smallest homogeneous region','d) The final merged region'],answer:'A',selected:null},
+{id:4,text:'A region is recursively divided into four subregions. If one of these subregions is also non-homogeneous, how many smaller subregions are generated from it?',choices:['a) Two','b) Three','c) Eight','d) Four'],answer:'D',selected:null},
+{id:5,text:'What is the primary limitation of using region splitting alone?',choices:['a) It cannot divide an image into smaller regions','b) It may produce neighbouring regions with similar properties that remain unnecessarily separate','c) It always merges dissimilar regions','d) It requires manually selected seed points'],answer:'B',selected:null},
+{id:6,text:'Two adjacent regions Rj and Rk are eligible for merging when:',choices:['a) Their dimensions are identical','b) Their pixel counts are equal','c) The combined region satisfies the selected homogeneity predicate','d) Their individual mean intensities are both zero'],answer:'C',selected:null},
+{id:7,text:'Why are two spatially distant regions not directly merged, even if their intensity properties are similar?',choices:['a) Merging requires spatial adjacency','b) Distant regions cannot have similar intensity values','c) Their pixel values cannot be calculated','d) Quadtree decomposition allows only one region'],answer:'A',selected:null},
+{id:8,text:'What is the purpose of combining region splitting and merging?',choices:['a) To eliminate the need for a homogeneity predicate','b) To convert all regions into equal-sized blocks','c) To remove spatial information from the image','d) To subdivide non-homogeneous regions and combine adjacent regions satisfying the merging condition'],answer:'D',selected:null},
+{id:9,text:'Which condition represents the merging criterion in the theory?',choices:['a) P(Rj) = FALSE','b) P(Rj ∪ Rk) = TRUE','c) P(Rj) = P(Rk) = FALSE','d) P(Rj ∩ Rk) = FALSE'],answer:'B',selected:null},
+{id:10,text:'In the quadtree structure, a node with four children represents:',choices:['a) A region that has been subdivided into four subregions','b) A region that has been discarded','c) A region that cannot be processed','d) A region that has been converted into an edge map'],answer:'A',selected:null},
+{id:11,text:'In the main simulation, which homogeneity criteria can the user select?',choices:['a) Entropy and gradient','b) Colour and texture','c) Standard Deviation and Region Mean','d) Sobel and Prewitt'],answer:'C',selected:null},
+{id:12,text:'In the main simulation, when the Standard Deviation criterion is selected, a region is split when:',choices:['a) Its mean intensity is equal to the threshold','b) Its standard deviation is less than or equal to the threshold','c) Its number of pixels exceeds the threshold','d) Its standard deviation exceeds the threshold'],answer:'D',selected:null},
+{id:13,text:'Under the Region Mean criterion in the main simulation, a region is split when:',choices:['a) Its mean intensity is zero','b) The maximum deviation of its pixels from the region mean exceeds the threshold','c) Its standard deviation is always zero','d) Its mean intensity is less than the image width'],answer:'B',selected:null},
+{id:14,text:'Under the Region Mean criterion, two adjacent regions are eligible for merging when:',choices:['a) Their combined standard deviation is greater than the threshold','b) Their maximum pixel intensity is identical','c) The absolute difference between their mean intensities is no greater than the threshold','d) Their pixel counts are different'],answer:'C',selected:null},
+{id:15,text:'What is the purpose of the Minimum Region Size control?',choices:['a) To determine the grayscale intensity range','b) To select the number of input images','c) To control the number of colour channels','d) To limit how small a region can become during recursive splitting'],answer:'D',selected:null},
+{id:16,text:'What is the effect of selecting a larger minimum region size?',choices:['a) It produces coarser segmentation and may fail to represent fine details','b) It always produces more detailed segmentation','c) It disables region merging','d) It converts the image into a binary image'],answer:'A',selected:null},
+{id:17,text:'What is the likely effect of selecting a smaller minimum region size?',choices:['a) It prevents all further splitting','b) It produces finer segmentation but may increase the number of small regions','c) It removes the need for threshold selection','d) It guarantees fewer final regions'],answer:'B',selected:null},
+{id:18,text:'Consider the Standard Deviation criterion in splitting and merging . If the threshold is increased while the input image and minimum region size remain unchanged, what is the expected general effect on splitting?',choices:['a) More regions will necessarily be split','b) All regions will be merged immediately','c) Fewer regions are likely to be split because the splitting condition becomes harder to satisfy','d) The image will be converted into a colour image before splitting'],answer:'C',selected:null},
+{id:19,text:'A segmentation result contains many small regions because the homogeneity condition is too strict. Which adjustment is most likely to reduce excessive subdivision?',choices:['a) Relax the threshold used in the homogeneity condition','b) Reduce the threshold further','c) Remove the merging stage','d) Increase the number of input images'],answer:'A',selected:null},
+{id:20,text:'Which of the following is a suitable application of region splitting and merging?',choices:['a) Audio signal amplification','b) Medical image segmentation','c) Text document formatting','d) Keyboard event detection'],answer:'B',selected:null}
 ];
 
 /* ------------------ SETTINGS ------------------ */

@@ -959,6 +959,7 @@
           .image-box {
             text-align: center;
             margin: 25px 0;
+            
           }
 
           .image-box img {
@@ -966,10 +967,13 @@
             height: auto;
             display: block;
             margin: 0 auto;
-            border: 1px solid #ddd;
+
             border-radius: 6px;
           }
-
+.image-box-two{
+  display: flex;
+  justify-content: space-around;
+}
           .image-box figcaption {
             font-size: 1rem;
             font-weight: 700;
@@ -1413,112 +1417,511 @@ main{
   }
 }
 
+.theory-section h2{
+  font-size:2rem !important;
+  font-weight:700 !important;
+}
+
+.theory-section h3,
+.theory-section h4{
+  font-size:1.4rem !important;
+  font-weight:700 !important;
+  
+}
+
+.theory-section .formula-box{
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+
+.theory-section .image-box-two{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:30px;
+  flex-wrap:nowrap;
+}
+
+.theory-section .image-box-two img{
+  width:auto;
+  max-width:calc((100% - 30px) / 2);
+  height:auto;
+  margin:0;
+  mix-blend-mode:multiply;
+}
+
+.theory-section .image-box img{
+  mix-blend-mode:multiply;
+}
+
+@media(max-width:640px){
+  .theory-section h2{
+    font-size:1.55rem !important;
+  }
+
+  .theory-section h3,
+  .theory-section h4{
+    font-size:1.2rem !important;
+  }
+}
 
         </style>
 
         <section class="theory-section">
           <section>
-
-            <h2>Introduction</h2>
-
-            <p>
-              Segmentation subdivides an image into its constituent regions or objects until the objects
-              of interest in an application have been isolated.
-            </p>
+            <h2>Introduction to Image Segmentation</h2>
 
             <p>
-              This process involves dividing the image into smaller segments that have a certain set of rules.
-              This technique employs an algorithm that divides the image into several components with common
-              pixel characteristics. The process looks out for chunks of segments within the image.
-              Small segments can include similar pixels from neighboring pixels and subsequently grow in size.
-              The algorithm can pick up the gray level from surrounding pixels.
+              Image segmentation is a fundamental process in digital image processing, with applications in various fields.
+              By dividing digital images into distinct regions or objects based on their characteristics, such as color, intensity, or texture,
+              image segmentation allows for more efficient object recognition, accurate image analysis, and improved computer vision algorithms.
             </p>
 
             <figure class="image-box">
-              <img src="images/img1.png" alt="Original Image and Segmented Image">
+              <img src="images/figure1segmentedImage.png" alt="Segmented Image">
               <figcaption class="mobile-serial-caption">
-  <span class="fig-title">Fig. 1</span>
-  <span class="caption-lines">
-    <span>(a) Original Image</span>
-    <span>(b) Segmented Image</span>
-  </span>
-</figcaption>
+                <span class="fig-title">Figure 1:</span>
+                <span class="caption-lines">
+                  <span>Segmented Image</span>
+                  <span>(a) Original Image</span>
+                  <span>(b) Segmented Image</span>
+                </span>
+              </figcaption>
             </figure>
 
-            <h2>Region Splitting Segmentation</h2>
+            <h2>Classification of Image Segmentation</h2>
 
             <p>
-              Region splitting is an important approach to image segmentation that systematically divides
-              an image into smaller regions to identify homogeneous areas based on certain criteria,
-              such as intensity, color, or texture.
+              Image segmentation can be broadly classified into two types based on spatial extent:
+            </p>
+            <div style="margin-left: 2%;">
+            <p>
+              <b>(A) local segmentation:</b> Local segmentation deals with segmenting sub-images which are small windows on a whole image.
+              The number of pixels available to local segmentation is much lower than global segmentation.
+              Local segmentation must be frugal in its demands for pixel data.
             </p>
 
             <p>
-              This technique is commonly used in image analysis tasks where identifying uniform regions
-              is essential for further processing or object recognition.
+              <b>(B) global segmentation:</b> Global segmentation is concerned with segmenting a whole image.
+              Global segmentation deals mostly with segments consisting of a relatively large number of pixels.
+              This makes estimated parameter values for global segments more robust.
             </p>
+
+            <p>Image segmentation can be approached from different philosophical perspectives. They are</p>
+
+            <h3>(i) Region-based segmentation</h3>
 
             <p>
-              The main idea behind region splitting is to start with the entire image as a single region
-              and progressively split it into smaller subregions. This division continues recursively until
-              all resulting regions satisfy a predefined homogeneity condition.
+              Region-based techniques identify groups of spatially connected pixels that satisfy predefined homogeneity or similarity criteria.
+              Region growing and region splitting and merging are examples of this segmentation.
             </p>
+
+            <h3>(ii) Edge-based segmentation</h3>
 
             <p>
-              The process is often implemented using a quadtree data structure, where each non-homogeneous
-              region is split into four equal quadrants. This method is particularly effective for images
-              that contain large uniform areas and works well in scenarios where boundary detection is
-              difficult using edge-based methods.
+              Edge-based segmentation techniques detect boundaries or discontinuities in an image, such as sudden changes in intensity, color, or texture.
+              By identifying sharp transitions that correspond to object borders, these methods outline separate regions within the image.
+              Common examples include gradient-based operators (such as Sobel, Prewitt, and Roberts) and advanced edge detectors like the Canny edge detector.
             </p>
 
-            <h2>Algorithm Steps</h2>
+            <figure class="image-box">
+              <img src="images/figure2.png" alt="Region-based and edge-based segmentation examples">
+              <figcaption class="mobile-serial-caption">
+                <span class="fig-title">Figure 2:</span>
+                <span class="caption-lines">
+                  <span>(a) Image of a constant intensity region</span>
+                  <span>(b) Boundary based on intensity discontinuities</span>
+                  <span>(c) Result of segmentation</span>
+                  <span>(d) Image of a texture region</span>
+                  <span>(e) Result of intensity discontinuity computations (note the large number of small edges)</span>
+                  <span>(f) Result of segmentation based on region properties.</span>
+                </span>
+              </figcaption>
+            </figure>
+</div>
+            <h2>Region-Based Segmentation</h2>
+
+            <p>
+              Region-based segmentation aims to identify connected groups of pixels that share specified properties.
+              Unlike boundary-based approaches, which primarily detect transitions between regions,
+              region-based methods directly construct regions by grouping pixels.
+            </p>
+
+            <p>The similarity criteria may be based on:</p>
+
+            <ul>
+              <li>Intensity values in grayscale images</li>
+              <li>Colour information in colour images</li>
+              <li>Texture similarity</li>
+              <li>Spatial properties</li>
+              <li>Mean intensity difference</li>
+              <li>Statistical properties (variance or standard deviation)</li>
+            </ul>
+
+            <p>
+              Connectivity is essential because pixels with similar properties do not necessarily belong to the same spatial region.
+              Two distant pixels may have identical intensity values but belong to different objects.
+            </p>
+
+            <h3>Approaches to Region-Based Segmentation</h3>
 
             <ol>
-              <li>
-                <b>Initialization:</b>
-                Begin by considering the whole image as a single region.
-              </li>
-
-              <li>
-                <b>Homogeneity Test:</b>
-                Evaluate whether the current region satisfies a given homogeneity criterion.
-                Common criteria include intensity variance, range of pixel values, or texture similarity.
-              </li>
-
-              <li>
-                <b>Splitting:</b>
-                If the region is found to be non-homogeneous, it is divided into four smaller rectangular
-                subregions, typically equal in size.
-              </li>
-
-              <li>
-                <b>Recursion:</b>
-                Apply the same homogeneity test to each of the newly created subregions.
-                Continue this process recursively for every non-homogeneous region.
-              </li>
-
-              <li>
-                <b>Termination:</b>
-                The splitting process stops when all regions are homogeneous, or a minimum region size is reached.
-              </li>
-
-              <li>
-                <b>Optional Merging:</b>
-                Sometimes, a post-processing step is applied to merge adjacent regions that are similar,
-                to reduce over-segmentation.
-              </li>
+              <li>Region Splitting And Merging</li>
+              <li>Region Growing (Bottom-Up Approach)</li>
             </ol>
 
+            <h2>Region Splitting And Merging</h2>
+
+            <p>
+              Region splitting and merging is a region-based image segmentation technique that divides an image into smaller regions
+              and subsequently combines adjacent regions having similar properties.
+              The method considers both the spatial relationship and the homogeneity of pixels to obtain meaningful regions.
+            </p>
+
+            <p>
+              Unlike region growing, which starts from selected seed points and progressively expands regions,
+              region splitting and merging initially considers the entire image as a single region.
+              The image is then subdivided into smaller regions whenever the specified homogeneity condition is not satisfied.
+              Subsequently, adjacent regions satisfying the merging criterion are combined.
+            </p>
+
+            <p>
+              The fundamental objective of this technique is to obtain a partition of the image into regions such that
+              each region satisfies a predefined homogeneity condition,
+              while adjacent regions cannot be combined further without violating that condition.
+            </p>
+
             <figure class="image-box">
-              <img src="images/img3.png" alt="Original Image and Region Splitting Segmented Image">
-              <figcaption class="mobile-serial-caption">
-  <span class="fig-title">Fig. 2</span>
-  <span class="caption-lines">
-    <span>(a) Original Image</span>
-    <span>(b) Region splitting segmented Image</span>
-  </span>
-</figcaption>
+              <div class="image-box-two">
+                              <img src="images/figure3(a)originalImage.png" alt="Original Image">
+              <img src="images/figure3(a)segmentedImage.png" alt="Region splitting and merging segmented image">
+            
+              </div>
+  <figcaption class="mobile-serial-caption">
+                <span class="fig-title">Figure 3:</span>
+                <span class="caption-lines">
+                  <span>(a) Original Image</span>
+                  <span>(b) Region splitting and merging segmented Image</span>
+                </span>
+              </figcaption>
             </figure>
+
+            <h2>Region Homogeneity and Predicate</h2>
+
+            <p>
+              A region is considered homogeneous when its pixels satisfy a specified similarity condition.
+              Homogeneity can be evaluated using different image properties, such as pixel intensity, mean intensity,
+              variance, standard deviation, or texture characteristics.
+            </p>
+
+            <p>
+              Let R represent a region of an image. A predicate P(R) is defined to determine whether the region satisfies the selected homogeneity condition.
+            </p>
+
+            <p>Mathematically,</p>
+
+            <div class="formula-box">
+              <div class="math-formula">
+                <span><i>P</i>(<i>R</i>) =</span>
+                <span style="font-size:3.1rem;line-height:1;font-weight:400;">{</span>
+                <span>
+                  <span style="display:block;"><b>TRUE,</b> &nbsp; if the region satisfies the condition</span>
+                  <span style="display:block; text-align: left;"><b>FALSE,</b> &nbsp; otherwise</span>
+                </span>
+              </div>
+            </div>
+
+            <p>Here, P(R) represents the homogeneity predicate applied to region R.</p>
+
+            <ul>
+              <li><b>Homogeneous region:</b> A region for which P(R)=TRUE.</li>
+              <li><b>Non-homogeneous region:</b> A region for which P(R)=FALSE.</li>
+            </ul>
+
+            <p>
+              In this experiment, the homogeneity of a region is evaluated using the following two criteria:
+            </p>
+<div style="margin-left: 2%;">
+            <h3>1. Mean Intensity Criterion</h3>
+
+            <p>
+              The mean intensity μ<sub>R</sub> represents the average intensity of all pixels in a region.
+              The maximum deviation of pixel intensities from the region mean is used to evaluate homogeneity.
+            </p>
+
+            <div class="formula-box">
+              <div class="math-formula">
+                <span><i>P</i>(<i>R</i>) =</span>
+                <span style="font-size:3.1rem;line-height:1;font-weight:400;">{</span>
+                <span>
+                  <span style="display:block;"><b>TRUE,</b> &nbsp; max<sub>i</sub> |I<sub>i</sub> - μ<sub>R</sub>| &le; T</span>
+                  <span style="display:block;"><b>FALSE,</b> &nbsp; max<sub>i</sub> |I<sub>i</sub> - μ<sub>R</sub>| &gt; T</span>
+                </span>
+              </div>
+            </div>
+
+            <h3>2. Standard Deviation Criterion</h3>
+
+            <p>
+              The standard deviation σ<sub>R</sub> measures the variation in pixel intensities within a region.
+            </p>
+
+            <div class="formula-box">
+              <div class="math-formula">
+                <span><i>P</i>(<i>R</i>) =</span>
+                <span style="font-size:3.1rem;line-height:1;font-weight:400;">{</span>
+                <span>
+                  <span style="display:block;"><b>TRUE,</b> &nbsp; σ<sub>R</sub> &le; T</span>
+                  <span style="display:block;"><b>FALSE,</b> &nbsp; σ<sub>R</sub> &gt; T</span>
+                </span>
+              </div>
+            </div>
+
+            <p>
+              Here, I<sub>i</sub> represents the intensity of a pixel,
+              μ<sub>R</sub> is the mean intensity of region R,
+              σ<sub>R</sub> is its standard deviation,
+              and T is the selected threshold.
+            </p>
+</div>
+            <p>
+              <b>Interpretation:</b> If the predicate evaluates to TRUE, the region is considered homogeneous
+              and does not require further splitting.
+              If it evaluates to FALSE, the region is considered non-homogeneous
+              and is further subdivided, subject to the minimum region size.
+            </p>
+
+            <h2>Region Splitting</h2>
+
+            <p>
+              Region splitting is the process of recursively subdividing an image or a non-homogeneous region
+              into smaller regions until each resulting region satisfies the specified homogeneity condition
+              or reaches a predefined minimum size.
+            </p>
+
+            <p>
+              According to Gonzalez and Woods, let R represent the entire image and P be the selected homogeneity predicate.
+            </p>
+
+            <p>The splitting process begins by evaluating the predicate for the entire image.</p>
+
+            <ul>
+              <li>If P(R)=TRUE, the region is considered homogeneous and no further subdivision is required.</li>
+              <li>If P(R)=FALSE, the region is subdivided into four equal-sized quadrants.</li>
+              <li>The predicate is then evaluated independently for each of the four resulting regions.</li>
+              <li>Any region that does not satisfy the predicate is further subdivided into four smaller regions.</li>
+              <li>
+                This process continues recursively until the required homogeneity condition is satisfied
+                or the minimum permitted region size is reached.
+              </li>
+            </ul>
+
+            <figure class="image-box">
+              <img src="images/figure4splitting.png" alt="Splitting of an image">
+              <figcaption class="mobile-serial-caption">
+                <span class="fig-title">Figure 4:</span>
+                <span class="caption-lines">
+                  <span>(a) Splitting of an image</span>
+                  <span>(b) Representation by a quadtree.</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <p>
+              The recursive subdivision can be represented using a quadtree structure.
+              In this representation, the root node corresponds to the entire image,
+              while its four children represent the four quadrants obtained after subdivision.
+              Each non-homogeneous quadrant can be further divided into four smaller regions,
+              represented by four child nodes.
+            </p>
+
+            <p>
+              Thus, a quadtree provides a hierarchical representation of the image partitioning process.
+            </p>
+
+            <h2>Region Merging</h2>
+
+            <p>
+              Region merging is the process of combining adjacent regions that satisfy a specified similarity or homogeneity condition.
+              Splitting alone may produce several neighbouring regions having similar properties.
+              Merging helps combine such regions and reduces unnecessary fragmentation of the segmented image.
+            </p>
+
+            <p>
+              Two adjacent regions R<sub>j</sub> and R<sub>k</sub> are merged only when their combined pixels satisfy the selected predicate.
+            </p>
+
+            <p>The merging condition is expressed as</p>
+
+            <p style="text-align:center;"><b>P(R<sub>j</sub> ∪ R<sub>k</sub>) = TRUE</b></p>
+
+            <p>
+              where R<sub>j</sub> and R<sub>k</sub> represent two adjacent regions,
+              and R<sub>j</sub> ∪ R<sub>k</sub> represents the region formed by combining their pixels.
+            </p>
+
+            <p>The merging operation involves the following steps:</p>
+
+            <ol>
+              <li>Identify two spatially adjacent regions.</li>
+              <li>Combine their pixels conceptually to evaluate the homogeneity predicate.</li>
+              <li>If the combined region satisfies the predicate, merge the two regions.</li>
+              <li>If the predicate is not satisfied, retain the regions separately.</li>
+              <li>Repeat the process for other adjacent regions until no further merging is possible.</li>
+            </ol>
+
+            <p>
+              Spatial adjacency is important because two regions can have similar intensity values
+              but may be located far apart in the image.
+              Such regions should not be merged directly.
+            </p>
+
+            <h2>Algorithmic Steps of Region Splitting And Merging</h2>
+
+            <p>
+              Splitting separates non-homogeneous regions into smaller regions,
+              whereas merging combines adjacent regions that satisfy the homogeneity condition.
+              Their combined application helps overcome the limitations of using either operation independently.
+              The procedure follow as
+            </p>
+<div style="margin-left: 2%;">
+            <h3>Step 1: Initialization</h3>
+            <p>Consider the entire input image as a single region R.</p>
+
+            <h3>Step 2: Region splitting</h3>
+            <p>
+              Evaluate the homogeneity predicate for each region.
+              If a region does not satisfy the predicate, subdivide it into four equal-sized quadrants.
+            </p>
+
+            <h3>Step 3: Recursive subdivision</h3>
+            <p>
+              Repeat the splitting operation for non-homogeneous regions
+              until no further splitting is required or the minimum region size is reached.
+            </p>
+
+            <h3>Step 4: Region merging</h3>
+            <p>
+              Identify adjacent regions and evaluate the predicate for their combined pixels.
+              Merge the regions whenever the combined region satisfies the homogeneity condition.
+            </p>
+
+            <h3>Step 5: Iteration and termination</h3>
+            <p>
+              Continue the splitting and merging operations until no further changes in the image partition are required.
+              Stop when no further merging is possible.
+            </p>
+</div>
+            <h2>Example of Splitting And Merging technique to segment the image</h2>
+
+            <p>
+              First, the input image is split into four regions R1, R2, R3 and R4.
+              This is illustrated in Figure 5(b).
+              In Figure 5(b), only two homogeneous regions are identified which are R1 and R4.
+              Hence, the regions R1 and R4 are not disturbed.
+              The regions to be splitted further are R2 and R3.
+              The quadtree partitioning of the regions R2 and R3 is shown in Figure 5(e).
+              After this step, the homogeneous regions are merged together to get the result which is shown in (f).
+              The quadtree representation of the procedure is shown in Figure 6.
+            </p>
+
+            <figure class="image-box">
+              <img src="images/figure5splitAndMerge.png" alt="Split-and-merge technique">
+              <figcaption class="mobile-serial-caption">
+                <span class="fig-title">Figure 5:</span>
+                <span class="caption-lines">
+                  <span>Split-and-merge technique.</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure class="image-box">
+              <img src="images/figure6quadtree.png" alt="Quadtree representation">
+              <figcaption class="mobile-serial-caption">
+                <span class="fig-title">Figure 6:</span>
+                <span class="caption-lines">
+                  <span>Quadtree representation.</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <h2>Important Factors Affecting Region Splitting and Merging</h2>
+
+            <p>
+              The effectiveness of region splitting and merging depends on several factors that influence the quality of the segmented image.
+            </p>
+<div style="margin-left: 2%;">
+            <h3>1. Selection of Homogeneity Predicate</h3>
+
+            <p>
+              The homogeneity predicate determines whether a region should be further subdivided or can be considered homogeneous.
+              The selection of an appropriate predicate is important because it directly affects the segmentation result.
+            </p>
+
+            <p>
+              The predicate may be based on pixel intensity, mean intensity, variance, standard deviation, or texture properties.
+              An inappropriate threshold may result in unnecessary subdivision
+              or may cause different image regions to be incorrectly grouped together.
+            </p>
+
+            <h3>2. Minimum Region Size</h3>
+
+            <p>
+              The minimum allowed region size determines the smallest dimensions into which an image can be subdivided during the splitting process.
+              It controls the level of spatial detail captured in the segmented image.
+            </p>
+
+            <ul>
+              <li>
+                <b>Larger minimum region size:</b> Produces coarser segmentation with larger blocks.
+                Fine details and small image structures may not be represented accurately.
+              </li>
+              <li>
+                <b>Smaller minimum region size:</b> Provides finer segmentation and captures more spatial details.
+                However, it may produce several small regions and increase fragmentation.
+              </li>
+            </ul>
+
+            <figure class="image-box">
+              <img src="images/figure7effect.png" alt="Effect of minimum quadregion size on image segmentation">
+              <figcaption class="mobile-serial-caption">
+                <span class="fig-title">Figure 7:</span>
+                <span class="caption-lines">
+                  <span>Effect of minimum quadregion size on image segmentation.</span>
+                  <span>(a) Original X-ray image of the Cygnus Loop supernova.</span>
+                  <span>(b)-(d) Segmentation results using minimum quadregion sizes of 32×32, 16×16, and 8×8 pixels, respectively.</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <h3>3. Selection of Threshold Values</h3>
+
+            <p>
+              Threshold values used in the homogeneity predicate influence the splitting and merging decisions.
+              A very strict homogeneity condition may result in excessive subdivision
+              and a large number of small regions.
+              Conversely, a relaxed condition may allow dissimilar pixels to be included in the same region.
+              Therefore, suitable threshold values are required to obtain meaningful segmentation results.
+            </p>
+</div>
+            <h2>Applications of Region Splitting and Merging</h2>
+
+            <p>
+              Region splitting and merging is useful in applications where an image can be divided into meaningful regions
+              based on intensity, statistical, or texture properties.
+              Its applications include:
+            </p>
+
+            <ul>
+              <li>Medical image segmentation</li>
+              <li>Remote sensing</li>
+              <li>Satellite image analysis.</li>
+              <li>Industrial inspection and defect detection.</li>
+              <li>Object extraction from grayscale images.</li>
+              <li>Identification of connected regions in scientific images</li>
+            </ul>
 
           </section>
         </section>
