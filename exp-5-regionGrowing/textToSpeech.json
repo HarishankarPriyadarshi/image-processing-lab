@@ -1,20 +1,157 @@
 {
-  "_timingNote": "Existing Aim and legacy Apply offsets are retained. Updated Procedure and Theory sentence timings are null placeholders; after recording each WAV, replace every null start/end with the measured sentence offsets in seconds.",
+  "_timingNote": "All sentence timing offsets are intentionally null until measured from the recordings. Replace each null start/end with the measured offset in seconds.",
   "e5.para.aim": [
     { "start": null, "end": null }
   ],
-  "e5.para.procedure": [],
-  "e5.para.intro": [],
-  "e5.para.classification": [],
-  "e5.para.regionBasedSegmentation": [],
-  "e5.para.regionGrowingSegmentation": [],
-  "e5.para.principle": [],
-  "e5.para.similarity": [],
-  "e5.para.similarityAbsolute": [],
-  "e5.para.similarityMean": [],
-  "e5.para.similarityVariance": [],
-  "e5.para.importantFactor": [],
-  "e5.para.advantage": [],
-  "e5.para.limitation": [],
-  "e5.para.application": []
+  "e5.para.procedure": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.intro": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.classification": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.regionBasedSegmentation": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.regionGrowingSegmentation": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.principle": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.similarity": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.similarityAbsolute": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.similarityMean": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.similarityVariance": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.importantFactor": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.advantage": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.limitation": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ],
+  "e5.para.application": [
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null },
+    { "start": null, "end": null }
+  ]
 }

@@ -615,6 +615,105 @@
     
 
   </style>
+  <style>
+    .tts-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .tts-box > h1 {
+      flex: 1;
+    }
+
+    .theory-audio-sticky {
+      position: sticky;
+      top: 70px;
+      z-index: 20;
+    }
+
+    .speech-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .speech-control-button {
+      max-height: 35px;
+      border: 0;
+      border-radius: 0.5rem;
+      padding: 0 0.9rem;
+      background: #fff;
+      color: #0b60a8;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speech-control-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .speech-speed-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #fff;
+      font-size: 0.8rem;
+    }
+
+    .speech-speed-control input {
+      width: 5rem;
+      accent-color: #93c5fd;
+    }
+
+    .speech-status {
+      color: #fff;
+      font-size: 0.8rem;
+    }
+
+    .speech-sentence-part.speech-active,
+    .speech-highlight-active {
+      background: rgba(147, 197, 253, 0.55);
+      border-radius: 0.3rem;
+      box-shadow: 0 0 0 0.18rem rgba(147, 197, 253, 0.24);
+    }
+
+    .content h3.speech-highlight-active,
+    .content h4.speech-highlight-active {
+      display: table;
+      width: fit-content;
+      max-width: 100%;
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    .content figcaption.speech-highlight-active,
+    .content center.speech-highlight-active {
+      display: table;
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 760px) {
+      .tts-box {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .tts-box > h1 {
+        flex-basis: 100%;
+      }
+
+      .speech-controls {
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 
 <body class="bg-gray-50 min-h-screen">
@@ -751,7 +850,7 @@
     <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 lg:ml-64 p-4 lg:p-8 pb-48 overflow-x-hidden">
+    <main class="flex-1 lg:ml-64 p-4 lg:p-8 pb-48">
 
       <!-- Breadcrumb -->
       <nav class="mb-6 text-m text-gray-600 animate-slideInLeft flex flex-wrap items-center gap-2 overflow-hidden">
@@ -770,11 +869,22 @@ Region Growing Segmentation</a>
       </nav>
 
       <!-- TITLE CARD -->
-      <div class="vl-card mb-4 overflow-hidden animate-fadeInUp rounded-lg">
-        <div class="px-4 py-3" style="background: linear-gradient(120deg, #021a2c, #064073, #0b60a8);">
+      <div class="vl-card mb-4 overflow-hidden animate-fadeInUp rounded-lg theory-audio-sticky">
+        <div class="px-4 py-3 tts-box" style="background: linear-gradient(120deg, #021a2c, #064073, #0b60a8);">
           <h1 class="text-lg md:text-xl font-bold text-white text-center leading-snug">
             Region Growing Segmentation
           </h1>
+          <div class="speech-controls" data-speech-ignore aria-label="Recorded audio controls" data-audio-key="e5.para.intro">
+            <button type="button" class="speech-control-button" data-speech-action="previous" aria-label="Previous sentence" title="Previous sentence">‹</button>
+            <button type="button" class="speech-control-button" data-speech-action="toggle" aria-label="Play recorded audio" title="Play">▶ Play</button>
+            <button type="button" class="speech-control-button" data-speech-action="next" aria-label="Next sentence" title="Next sentence">›</button>
+            <label class="speech-speed-control">
+              Speed
+              <input type="range" data-speech-speed min="0.5" max="2" step="0.1" value="1" aria-label="Playback speed">
+              <span data-speech-speed-value>1x</span>
+            </label>
+            <span class="speech-status" data-speech-status aria-live="polite"></span>
+          </div>
         </div>
       </div>
 
@@ -853,6 +963,11 @@ Region Growing Segmentation</a>
     white-space:nowrap;
 }
 
+.content .formula-line{
+    margin:12px auto;
+    text-align:center;
+}
+
 .content p,
 .content li{
     font-size:1.1rem;
@@ -920,7 +1035,7 @@ html,
 body{
     width:100%;
     max-width:100%;
-    overflow-x:hidden;
+    overflow-x:clip;
 }
 
 *{
@@ -928,7 +1043,7 @@ body{
 }
 
 main{
-    overflow-x:hidden;
+    overflow-x:clip;
 }
 
 .content{
@@ -1042,9 +1157,9 @@ main{
 
 </style>
 
-<div class="content">
+<div class="content" data-theory-content>
 
-<h3>Introduction to Image Segmentation</h3>
+<h3 data-audio-section="e5.para.intro">Introduction to Image Segmentation</h3>
 
 <p>
 Image segmentation is a fundamental process in digital image processing, with applications in various fields. By dividing digital images into distinct regions or objects based on their characteristics, such as color, intensity, or texture, image segmentation allows for more efficient object recognition, accurate image analysis, and improved computer vision algorithms.
@@ -1052,13 +1167,10 @@ Image segmentation is a fundamental process in digital image processing, with ap
 
 <figure>
   <img src="images/figure1segmentedImage.png" alt="Segmented Image">
-  <figcaption>
-    <span class="desktop-only"><b>Figure 1: Segmented Image (a) Original Image (b) Segmented Image</b></span>
-    <span class="mobile-only"><b>Figure 1:</b> Segmented Image (a) Original Image (b) Segmented Image</span>
-  </figcaption>
+  <figcaption><b>Figure 1:</b> Segmented Image (a) Original Image (b) Segmented Image</figcaption>
 </figure>
 
-<h3>Classification of Image Segmentation</h3>
+<h3 data-audio-section="e5.para.classification">Classification of Image Segmentation</h3>
 
 <p>
 Image segmentation can be broadly classified into two types based on spatial extent :
@@ -1088,7 +1200,7 @@ Edge-based segmentation techniques detect boundaries or discontinuities in an im
   </figcaption>
 </figure>
 
-<h3>Region-Based Segmentation</h3>
+<h3 data-audio-section="e5.para.regionBasedSegmentation">Region-Based Segmentation</h3>
 
 <p>
 Region-based segmentation aims to identify connected groups of pixels that share specified properties. Unlike boundary-based approaches, which primarily detect transitions between regions, region-based methods directly construct regions by grouping pixels.
@@ -1116,7 +1228,7 @@ Connectivity is essential because pixels with similar properties do not necessar
   <li>Region Growing (Bottom-Up Approach)</li>
 </ol>
 
-<h3>Region Growing Segmentation</h3>
+<h3 data-audio-section="e5.para.regionGrowingSegmentation">Region Growing Segmentation</h3>
 
 <p>
 Region Growing is a region-based image segmentation technique that groups neighbouring pixels or subregions into larger regions based on predefined similarity or homogeneity criteria.
@@ -1134,7 +1246,7 @@ The resulting segmentation could depend heavily on the initial seed chosen and t
 Region Growing is particularly useful when the objects or regions in an image have relatively uniform properties, such as intensity, colour, or texture.
 </p>
 
-<h3>Basic Principle of Region Growing</h3>
+<h3 data-audio-section="e5.para.principle">Basic Principle of Region Growing</h3>
 
 <p>
 Region Growing works on the principle that neighbouring pixels belonging to the same object generally have similar characteristics.
@@ -1164,7 +1276,7 @@ The final output consists of connected regions whose pixels satisfy the selected
 
 <p style="text-align:center; margin-top: 2%;">Seed Pixel ⟶Examine Neighbours⟶Test Similarity⟶Add Similar Pixels⟶Repeat</p>
 
-<h3>Similarity Criteria Used in Region Growing</h3>
+<h3 data-audio-section="e5.para.similarity">Similarity Criteria Used in Region Growing</h3>
 
 <p>
 The inclusion of a neighbouring pixel depends on the homogeneity criterion selected for the application. Region growing can use other statistical properties of a region.
@@ -1172,7 +1284,7 @@ The inclusion of a neighbouring pixel depends on the homogeneity criterion selec
 
 <p>Three commonly used criteria are:</p>
 <div  style="margin-left: 2%;">
-<h4>1. Absolute Intensity Difference Criterion</h4>
+<h4 data-audio-section="e5.para.similarityAbsolute">1. Absolute Intensity Difference Criterion</h4>
 
 <p>
 In this approach, the intensity of a candidate pixel is compared directly with the intensity of the initial seed point.
@@ -1184,6 +1296,13 @@ A pixel is included in the region if the absolute difference between its intensi
 
 <p>The predicate is defined as:</p>
 
+<center aria-label="Absolute intensity difference predicate">
+<math hidden aria-hidden="true">
+  <mrow><mi>Q</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mo>{</mo><mtable>
+    <mtr><mtd><mi>TRUE</mi><mo>,</mo></mtd><mtd><mo>|</mo><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>-</mo><mi>S</mi><mo>|</mo><mo>&le;</mo><mi>T</mi></mtd></mtr>
+    <mtr><mtd><mi>FALSE</mi><mo>,</mo></mtd><mtd><mi>otherwise</mi></mtd></mtr>
+  </mtable></mrow>
+</math>
 <div class="predicate-formula" aria-label="Q(x,y) equals TRUE when absolute I(x,y) minus S is less than or equal to T, otherwise FALSE">
   <span class="predicate-function"><i>Q</i>(<i>x</i>,<i>y</i>) =</span>
   <span class="piecewise-bracket">{</span>
@@ -1194,6 +1313,7 @@ A pixel is included in the region if the absolute difference between its intensi
     <span>otherwise</span>
   </span>
 </div>
+</center>
 
 <p>Where:</p>
 
@@ -1212,7 +1332,7 @@ If the absolute intensity difference is within the specified threshold, the pixe
 Example: If the seed intensity is 150 and the threshold is 20, candidate pixels having intensity values between 130 and 170 satisfy the similarity criterion.
 </p>
 
-<h4>2. Mean-Based Similarity Criterion</h4>
+<h4 data-audio-section="e5.para.similarityMean">2. Mean-Based Similarity Criterion</h4>
 
 <p>
 In this approach, the intensity of a candidate pixel is compared with the mean intensity of the currently growing region.
@@ -1220,7 +1340,10 @@ In this approach, the intensity of a candidate pixel is compared with the mean i
 
 <p>A pixel is included if:</p>
 
-<p style="text-align:center;">|I(x,y) - µ<sub>S</sub>| &le; Δ</p>
+<center aria-label="Mean-based similarity criterion">
+<math hidden aria-hidden="true"><mrow><mo>|</mo><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>-</mo><msub><mi>µ</mi><mi>S</mi></msub><mo>|</mo><mo>&le;</mo><mi>Δ</mi></mrow></math>
+<div class="formula-line">|I(x,y) - µ<sub>S</sub>| &le; Δ</div>
+</center>
 
 <p>Where:</p>
 
@@ -1234,7 +1357,7 @@ In this approach, the intensity of a candidate pixel is compared with the mean i
 The mean intensity is updated as new pixels are added to the region.
 </p>
 
-<h4>3. Variance-Based Similarity Criterion</h4>
+<h4 data-audio-section="e5.para.similarityVariance">3. Variance-Based Similarity Criterion</h4>
 
 <p>
 In this approach, the variance of the region is used to evaluate its homogeneity.
@@ -1244,7 +1367,10 @@ In this approach, the variance of the region is used to evaluate its homogeneity
 A candidate pixel is included if adding it does not increase the region variance beyond a specified limit.
 </p>
 
-<p style="text-align:center;">σ<sup>2</sup><sub>S∪{p}</sub> &le; σ<sup>2</sup><sub>max</sub></p>
+<center aria-label="Variance-based similarity criterion">
+<math hidden aria-hidden="true"><mrow><msubsup><mi>σ</mi><mrow><mi>S</mi><mo>∪</mo><mo>{</mo><mi>p</mi><mo>}</mo></mrow><mn>2</mn></msubsup><mo>&le;</mo><msubsup><mi>σ</mi><mi>max</mi><mn>2</mn></msubsup></mrow></math>
+<div class="formula-line">σ<sup>2</sup><sub>S∪{p}</sub> &le; σ<sup>2</sup><sub>max</sub></div>
+</center>
 
 <p>Where:</p>
 
@@ -1261,7 +1387,7 @@ A pixel is accepted if the resulting region maintains the required level of inte
 Note: The mean-based and variance-based criteria are alternative approaches. The appropriate criterion and its threshold depend on the image characteristics and the application.
 </p>
 </div>
-<h3>Important Factors Affecting Region Growing</h3>
+<h3 data-audio-section="e5.para.importantFactor">Important Factors Affecting Region Growing</h3>
 
 <p>The effectiveness of region growing depends on several factors:</p>
 
@@ -1301,15 +1427,17 @@ Note: The mean-based and variance-based criteria are alternative approaches. The
 </ol>
 
 <ul>
+  <div style="margin-left:2%;">
   <li>
-    <b>4-Connectivity:</b> In 4-connectivity, a pixel is connected to its four immediate horizontal and vertical neighbours.The neighbouring positions are:
+    <p ><b>4-Connectivity:</b> In 4-connectivity, a pixel is connected to its four immediate horizontal and vertical neighbours.The neighbouring positions are:</p>
     <p style="text-align:center;">(x - 1,y), (x + 1,y), (x,y - 1), (x,y + 1)</p>
   </li>
   <li>
-    <b>8-Connectivity:</b> In 8-connectivity, a pixel is connected to all eight surrounding neighbours, including the four diagonal neighbours.The neighbouring positions include:
+    <p><b>8-Connectivity:</b> In 8-connectivity, a pixel is connected to all eight surrounding neighbours, including the four diagonal neighbours.The neighbouring positions include:</p>
     <p style="text-align:center;">(x + i, y + j)</p>
     <p style="text-align:center;">Where i,j &isin; {-1,0,1}, (i,j) &ne; (0,0)</p>
   </li>
+  </div>
 </ul>
 
 <figure>
@@ -1325,7 +1453,7 @@ Note: The mean-based and variance-based criteria are alternative approaches. The
   </li>
 </ol>
 
-<h3>Advantages of Region Growing</h3>
+<h3 data-audio-section="e5.para.advantage">Advantages of Region Growing</h3>
 
 <ul>
   <li>Produces connected regions with well-defined and continuous boundaries.</li>
@@ -1335,7 +1463,7 @@ Note: The mean-based and variance-based criteria are alternative approaches. The
   <li>Provides flexibility through different seed-selection and neighbourhood strategies.</li>
 </ul>
 
-<h3>Limitations of Region Growing</h3>
+<h3 data-audio-section="e5.para.limitation">Limitations of Region Growing</h3>
 
 <ul>
   <li>Segmentation results may depend heavily on the initial seed selection.</li>
@@ -1346,7 +1474,7 @@ Note: The mean-based and variance-based criteria are alternative approaches. The
   <li>Processing time may increase for large images and complex inclusion criteria.</li>
 </ul>
 
-<h3>Applications of Region Growing</h3>
+<h3 data-audio-section="e5.para.application">Applications of Region Growing</h3>
 
 <p>
 Region growing is used in applications where meaningful image structures can be identified through spatial connectivity and selected image characteristics. There are various image-processing applications, including:
@@ -1570,6 +1698,7 @@ Region growing is used in applications where meaningful image structures can be 
 
   <script src="./user_input_modal.js"></script>
   <script src="./progress_tracker.js"></script>
+  <script src="./textToSpeech.js"></script>
   <script src="./progress_report_embed.js"></script>
   <script>
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
